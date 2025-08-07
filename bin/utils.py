@@ -275,7 +275,8 @@ def get_census(census_version="2024-07-01", organism="homo_sapiens", subsample=5
 
 
 
-def process_query(query, model_file_path, batch_key="sample"):
+def process_query(query, model_file_path, batch_key="sample", seed=42):
+    scvi.settings.seed = seed  
     # Ensure the input AnnData object is valid
     if not isinstance(query, ad.AnnData):
         raise ValueError("Input must be an AnnData object.")
@@ -284,7 +285,6 @@ def process_query(query, model_file_path, batch_key="sample"):
     #query.var["ensembl_id"] = query.var["feature_id"]
     if "feature_id" in query.var.columns:
         query.var.set_index("feature_id", inplace=True)
-
     query.obs["n_counts"] = query.X.sum(axis=1)
     query.obs["joinid"] = list(range(query.n_obs))
     query.obs["batch"] = query.obs[batch_key]
@@ -473,9 +473,9 @@ def get_qc_metrics(query, nmads):
     metrics = {
         "log1p_total_counts": "umi_outlier",
         "log1p_n_genes_by_counts": "genes_outlier",
-        "pct_counts_mito": "outlier_mito",
-        "pct_counts_ribo": "outlier_ribo",
-        "pct_counts_hb": "outlier_hb",
+        "pct_counts_mito": "mito_outlier",
+        "pct_counts_ribo": "ribo_outlier",
+        "pct_counts_hb": "hb_outlier",
     }
     
     for metric, col_name in metrics.items():
@@ -490,12 +490,13 @@ def get_qc_metrics(query, nmads):
         query.obs["log1p_n_genes_by_counts"] < (query.obs["log1p_total_counts"] * slope + (intercept - lm_dict["intercept_adjustment"]))
         ) | (
         query.obs["log1p_n_genes_by_counts"] > (query.obs["log1p_total_counts"] * slope + (intercept + lm_dict["intercept_adjustment"]))
-        ) | (
-        query.obs["umi_outlier"] ) | (query.obs["genes_outlier"])
+        ) #| (
+      #  query.obs["umi_outlier"] ) | (query.obs["genes_outlier"])
         
 
     query.obs["total_outlier"] = (
-        query.obs["counts_outlier"] | query.obs["outlier_mito"] | query.obs["outlier_ribo"] | query.obs["outlier_hb"] | query.obs["predicted_doublet"]
+        query.obs["counts_outlier"] | query.obs["mito_outlier"] | query.obs["ribo_outlier"] | query.obs["hb_outlier"] | query.obs["predicted_doublet"] 
+        | query.obs["umi_outlier"] | query.obs["genes_outlier"]
     )
     
     query.obs["non_outlier"] = ~query.obs["total_outlier"]
@@ -585,18 +586,17 @@ def make_celltype_matrices(query, markers_file, organism="mus_musculus", study_n
     
     ## get ontology mapping from file
     cell_types = markers_df["cell_type"]
-    overlap = set(cell_types).intersection(scaled_expr.index)
+    overlap = list(set(cell_types).intersection(scaled_expr.index))
 
     sorted_cell_types = sorted(
         overlap,
-        key=lambda x: x if pd.isna(ontology_mapping.get(x, x)) else ontology_mapping.get(x, x)
+        key=lambda x: ontology_mapping[x] if not pd.isna(ontology_mapping.get(x)) else x
     )
-
     # sort rows
     scaled_expr = scaled_expr.loc[sorted_cell_types, :]
 
     # Save matrix
     os.makedirs(study_name, exist_ok=True)
-    scaled_expr.to_csv(f"{study_name}/heatmap_mqc.tsv", sep="\t")
+    scaled_expr.to_csv(os.path.join(study_name,f"{study_name}_heatmap_mqc.tsv"), sep="\t")
 
  
