@@ -60,7 +60,7 @@ smooth muscle cell	ACTA2	Smooth muscle cell	Non-neuron	homo_sapiens	subclass
 erythroid lineage cell	HBA1, HBB	Erythroid	Non-neuron	homo_sapiens	subclass
 macrophage	F13A1, COLEC12	Macrophage	Immune	homo_sapiens	subclass
 myeloid cell	LSP1, LYZ	Myeloid	Immune	homo_sapiens	subclass
-B cell	EBF1, IGKC	B cell	Immune	homo_sapiens	subclass
+B cell	MS4A1	B cell	Immune	homo_sapiens	subclass
 T cell	SKAP1, CD247	T cell	Immune	homo_sapiens	subclass
 L2/3-6 intratelencephalic projecting glutamatergic neuron	CUX2, LHX2, RORB	L2/3-6 IT	Glutamatergic	homo_sapiens	subclassmerged
 L5 extratelencephalic projecting glutamatergic cortical neuron	FEZF2, POU3F1, BCL6, ETV1, BCL11B	L5 ET	Glutamatergic	homo_sapiens	subclassmerged
