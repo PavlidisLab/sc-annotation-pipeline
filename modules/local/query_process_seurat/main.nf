@@ -4,8 +4,8 @@ process QUERY_PROCESS_SEURAT {
 
     conda "/home/rschwartz/anaconda3/envs/r4.3"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'docker://raschwaa/r4.3-seurat@sha256:127b9a7bb020b97dd24db58e8d88df7dccc628a03e088867ef4ad9148c91332d' :
-        'raschwaa/r4.3-seurat@sha256:127b9a7bb020b97dd24db58e8d88df7dccc628a03e088867ef4ad9148c91332d' }"
+        'docker://docker.io/raschwaa/r4.3-seurat@sha256:127b9a7bb020b97dd24db58e8d88df7dccc628a03e088867ef4ad9148c91332d' :
+        'docker.io/raschwaa/r4.3-seurat@sha256:127b9a7bb020b97dd24db58e8d88df7dccc628a03e088867ef4ad9148c91332d' }"
 
     input:
     tuple val(study_name), val(query_name), path(h5ad_file)
