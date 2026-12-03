@@ -74,21 +74,41 @@ def is_outlier(query, metric: str, nmads=3):
     return upper_outlier | lower_outlier
 
 
-def qc_preprocess(query):
-    # add an option to compute doublets since this step is failing?
+def run_scrublet_per_sample(query, min_cells=30, batch_key="sample_id"):
+    """
+    Call doublets with scrublet within each sample, never across samples.
 
-    # check if any sample_id has fewer than 30 associated cells
-    sample_counts = query.obs["sample_id"].value_counts()
-    if (sample_counts < 30).any():
-        batch_key = None
-    else:
-        batch_key = "sample_id"
+    Samples with fewer than min_cells cells are skipped: their cells get
+    predicted_doublet False and doublet_score NaN. Returns the skipped sample ids.
+    """
+    sample_counts = query.obs[batch_key].value_counts()
+    skipped = sorted(sample_counts.index[sample_counts < min_cells].astype(str))
+    if skipped:
+        print(f"scrublet: skipping {len(skipped)} sample(s) with fewer than {min_cells} cells: "
+              + ", ".join(f"{s} ({sample_counts[s]} cells)" for s in skipped))
+
+    query.obs["doublet_score"] = np.nan
+    query.obs["predicted_doublet"] = False
+    keep = ~query.obs[batch_key].astype(str).isin(skipped)
+    if not keep.any():
+        return skipped
     try:
-        sc.pp.scrublet(query, batch_key=batch_key)
+        # scrublet with batch_key fits one model per sample
+        sub = query if keep.all() else query[keep.to_numpy()].copy()
+        sc.pp.scrublet(sub, batch_key=batch_key)
+        if sub is not query:
+            query.obs.loc[keep, "doublet_score"] = sub.obs["doublet_score"].to_numpy()
+            query.obs.loc[keep, "predicted_doublet"] = sub.obs["predicted_doublet"].to_numpy()
     except Exception as e:
         print(f"scrublet failed: {e}")
-        # add predicted_doublet column with all False
+        query.obs["doublet_score"] = np.nan
         query.obs["predicted_doublet"] = False
+    query.obs["predicted_doublet"] = query.obs["predicted_doublet"].astype(bool)
+    return skipped
+
+
+def qc_preprocess(query, min_cells_scrublet=30):
+    run_scrublet_per_sample(query, min_cells=min_cells_scrublet)
     # log normalize, comput neighbors and umap
     sc.pp.normalize_total(query, target_sum=1e4)
     sc.pp.log1p(query)
