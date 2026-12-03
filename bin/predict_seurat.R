@@ -2,7 +2,7 @@ library(reticulate)
 if (nzchar(Sys.getenv("RETICULATE_PYTHON"))) {
   use_python(Sys.getenv("RETICULATE_PYTHON"), required = TRUE)
 } else {
-  use_condaenv("~/anaconda3/envs/r4.3/")
+  use_condaenv(file.path(Sys.getenv("CONDA_ENVS", "/home/rschwartz/anaconda3/envs"), "r4.3"))
 }
 library(Seurat)
 library(dplyr)

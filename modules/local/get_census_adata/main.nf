@@ -2,7 +2,7 @@ process GET_CENSUS_ADATA {
     tag "$organism"
     label 'process_high'
 
-    conda "/home/rschwartz/anaconda3/envs/scanpyenv"
+    conda "${params.conda_envs}/scanpyenv"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
         'docker://docker.io/raschwaa/census-minimal@sha256:3417b6593ede6284706b582f473c77c36366474b1d800f0d54bf26dba9085e03' :
         'docker.io/raschwaa/census-minimal@sha256:3417b6593ede6284706b582f473c77c36366474b1d800f0d54bf26dba9085e03' }"
