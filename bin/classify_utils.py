@@ -157,3 +157,38 @@ def aggregate_labels(query: pd.DataFrame, mapping_df: pd.DataFrame, ref_keys: li
             query[higher_level_key] = query[lower_key].map(mapping)
             query[higher_level_key] = query[higher_level_key].fillna(query[lower_key])
     return query
+
+
+VASCULAR_CLASS_URI = "CL:4023072"  # brain vascular cell
+SUBCLASSVASC_KEY = "subclassvasc_cell_type"
+
+
+def subclassvasc_map(mapping_df: pd.DataFrame, subclass_key="subclass_cell_type", class_key="class_cell_type"):
+    """Map each subclass to its "subclass, vascular merged" label and term.
+
+    A subclass whose class is brain vascular cell (CL:4023072) takes the class label and term;
+    every other subclass maps to itself. Returns {subclass: (label, term id)}. The level name has no
+    underscore because the pipeline reads the level as file_name.split("_")[-3]."""
+    rows = mapping_df[[subclass_key, f"{subclass_key}_uri", class_key, f"{class_key}_uri"]].drop_duplicates()
+    out = {}
+    for sub, sub_uri, cls, cls_uri in rows.itertuples(index=False):
+        if cls_uri == VASCULAR_CLASS_URI:
+            new = (cls, cls_uri)
+        else:
+            new = (sub, sub_uri)
+        if sub in out and out[sub] != new:
+            raise ValueError(f"subclass {sub!r} maps to two subclassvasc labels: {out[sub]} and {new}")
+        out[sub] = new
+    return out
+
+
+def add_subclassvasc(query: pd.DataFrame, mapping_df: pd.DataFrame, subclass_key="subclass_cell_type", class_key="class_cell_type"):
+    """Add subclassvasc_cell_type and subclassvasc_cell_type_uri (full PURL) to query, from its subclass column.
+
+    Labels absent from the map (such as "unknown") keep their subclass label and get no term."""
+    m = subclassvasc_map(mapping_df, subclass_key=subclass_key, class_key=class_key)
+    sub = query[subclass_key]
+    query[SUBCLASSVASC_KEY] = sub.map({k: v[0] for k, v in m.items()}).fillna(sub)
+    term = sub.map({k: v[1] for k, v in m.items()})
+    query[f"{SUBCLASSVASC_KEY}_uri"] = "http://purl.obolibrary.org/obo/" + term.str.replace(":", "_")
+    return query
