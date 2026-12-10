@@ -52,8 +52,11 @@ PROTOCOL_DESCRIPTION_EOF
     """
 
     stub:
+    def stub_level = celltype_file.getName().split("_")[-3]
+    def stub_preferred = (stub_level == preferred_cta_level) ? "-preferredCta" : ""
     """
     echo "Stub: would add protocol ${protocol} if missing" > message.txt
+    echo "Stub: would load ${celltype_file} as ${protocol}-${stub_level} ${stub_preferred}" >> message.txt
     echo "Loaded CTA for ${study_name}" >> message.txt
     """
 }

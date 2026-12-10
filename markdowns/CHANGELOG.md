@@ -3,6 +3,21 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v2.3.0 - 2026-12-09
+
+### `Added`
+
+- New human level `subclassvasc`: the subclass label, except that the vascular subclasses (endothelial cell, pericyte, vascular leptomeningeal cell, smooth muscle cell, erythroid lineage cell) take their class term, brain vascular cell (CL:4023072). Every other subclass keeps its own label and term. `scvi_classify.py` and `seurat_classify.py` write `<query>_subclassvasc_cell_type.tsv` when given `--subclassvasc`, which `CLASSIFY_SCVI` and `CLASSIFY_SEURAT` pass for `homo_sapiens` only. The mapping is `classify_utils.subclassvasc_map`, read from the class column of `assets/rename_cells_homo_sapiens.tsv`; the rename map is unchanged. Test: `tests/test_subclassvasc.py`
+- QC and MultiQC report the new level (`process_QC.py` adds any extra `*_cell_type` level found in the classifier output; new MultiQC sections)
+
+### `Changed`
+
+- `params.hs.json` and the human test profiles set `preferredCtaLevel` to `subclassvasc`, so it becomes the preferred CTA on human Gemma uploads. Mouse is unchanged (`family`). The `nextflow.config` default stays `class`
+- `nextflow_schema.json` accepts `subclassvasc` for `preferredCtaLevel`
+- The `LOAD_CTA` stub reports the CTA name and whether it would be preferred
+- Uploading a new preferred CTA without `-keepCtf` makes Gemma re-create the cell type factor and delete DEAs on the old one (seen on the 2026-12-02 Velmeshev-2019.2 canary); rebuild DEAs after upload
+- Pinned all containers to digests instead of `:latest`: `raschwaa/scanpyenv-minimal@sha256:9ae49fec…3c9b53`, `raschwaa/census-minimal@sha256:3417b659…085e03` and `raschwaa/r4.3-seurat@sha256:127b9a7b…1332d` (the images v2.2.0 was tested with)
+
 ## v2.2.0 - 2026-10-28
 
 ### `Added`
