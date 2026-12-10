@@ -10,7 +10,7 @@ import warnings
 import pandas as pd
 import scanpy as sc
 
-from classify_utils import classify_cells, add_subclassvasc, SUBCLASSVASC_KEY
+from classify_utils import classify_cells
 
 warnings.filterwarnings("ignore")
 
@@ -22,7 +22,6 @@ def parse_arguments():
     p.add_argument("--cutoff", type=float, default=0, help="Cutoff on the top Seurat prediction score, else the cell is unknown")
     p.add_argument("--mapping_file", required=True)
     p.add_argument("--ref_keys", nargs="+", default=["subclass_cell_type", "class_cell_type", "family_cell_type"])
-    p.add_argument("--subclassvasc", action="store_true", help="also write the subclassvasc level (subclass, with vascular subclasses merged into brain vascular cell)")
     known = p.parse_args()
     return known
 
@@ -51,12 +50,6 @@ def main():
         query.drop(columns=[f"{key}_ontology_term_id"], inplace=True)
         out = query[["sample_id", "cell_id", key, f"{key}_uri"]].rename(columns={key: "cell_type", f"{key}_uri": "cell_type_uri"})
         out.to_csv(f"{query_name}_{key}.tsv", sep="\t", index=False)
-
-    if args.subclassvasc:
-        query = add_subclassvasc(query, mapping_df)
-        out = query[["sample_id", "cell_id", SUBCLASSVASC_KEY, f"{SUBCLASSVASC_KEY}_uri"]].rename(
-            columns={SUBCLASSVASC_KEY: "cell_type", f"{SUBCLASSVASC_KEY}_uri": "cell_type_uri"})
-        out.to_csv(f"{query_name}_{SUBCLASSVASC_KEY}.tsv", sep="\t", index=False)
 
 
 if __name__ == "__main__":
