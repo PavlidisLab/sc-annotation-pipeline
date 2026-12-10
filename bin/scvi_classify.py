@@ -40,7 +40,6 @@ def parse_arguments():
     parser.add_argument('--n_neighbors', type=int, default=15, help="neighbors for the knn classifier")
     parser.add_argument('--ref_keys', type=str, nargs="+", default=["subclass_cell_type","class_cell_type"], help="levels of granularity to classify corresponding to column names of rename_cells file")
     parser.add_argument('--mapping_file', type=str, default="/space/grp/rschwartz/rschwartz/sc-annotation-pipeline-rachel-dev/assets/rename_cells_mus_musculus.tsv", help="cell type taxonomy mapping file")
-    parser.add_argument('--subclassvasc', action='store_true', help="also write the subclassvasc level (subclass, with vascular subclasses merged into brain vascular cell)")
     if __name__ == "__main__":
         known_args = parser.parse_args()
         return known_args
@@ -100,12 +99,6 @@ def main():
         filtered_obs.rename(columns={key: "cell_type",
                                      f"{key}_uri": "cell_type_uri"}, inplace=True)
         filtered_obs.to_csv(f"{query_name}_{key}.tsv", sep="\t", index=False)
-
-    if args.subclassvasc:
-        query = add_subclassvasc(query, mapping_df)
-        out = query[["sample_id", "cell_id", SUBCLASSVASC_KEY, f"{SUBCLASSVASC_KEY}_uri"]].rename(
-            columns={SUBCLASSVASC_KEY: "cell_type", f"{SUBCLASSVASC_KEY}_uri": "cell_type_uri"})
-        out.to_csv(f"{query_name}_{SUBCLASSVASC_KEY}.tsv", sep="\t", index=False)
 
 if __name__ == "__main__":
     main()

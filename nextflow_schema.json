@@ -132,8 +132,8 @@
                 "preferredCtaLevel": {
                     "type": "string",
                     "default": "class",
-                    "description": "Preferred cell type annotation level for Gemma upload. subclassvasc (subclass, with vascular subclasses merged into brain vascular cell) is written for human only.",
-                    "enum": ["subclass", "subclassvasc", "class", "family"],
+                    "description": "Preferred cell type annotation level for Gemma upload.",
+                    "enum": ["subclass", "class", "family"],
                     "fa_icon": "fas fa-star"
                 },
                 "cta_protocol": {
