@@ -335,9 +335,6 @@ def main():
 
     # load and combine assigned celltypes files by cell_id + sample_id columns
     assigned_celltypes = combine_celltype_files(assigned_celltypes_paths)
-    # a derived level written by the classifier (e.g. subclassvasc on human) is reported like the ref_keys levels
-    cell_type_keys = list(cell_type_keys) + [c for c in assigned_celltypes.columns
-                                             if c.endswith("_cell_type") and c not in cell_type_keys]
     sample_meta = pd.read_csv(sample_meta, sep=None, header=0)
     query = read_query(query_path, gene_mapping, new_meta=assigned_celltypes, sample_meta=sample_meta)
     query.obs.index = query.obs["index"]
