@@ -22,6 +22,8 @@ process CLASSIFY_SCVI {
     script:
     def args = task.ext.args ?: ''
     def ref_keys_str = ref_keys.join(' ')
+    // human only: subclass with vascular subclasses merged (the human Gemma default level)
+    def subclassvasc_flag = params.organism == 'homo_sapiens' ? '--subclassvasc' : ''
     """
     python ${projectDir}/bin/scvi_classify.py \\
         --query_path ${query_path} \\
@@ -29,6 +31,7 @@ process CLASSIFY_SCVI {
         --cutoff ${cutoff} \\
         --mapping_file ${mapping_file} \\
         --ref_keys ${ref_keys_str} \\
+        ${subclassvasc_flag} \\
         --classifier ${params.classifier} \\
         ${args}
     """
@@ -38,5 +41,6 @@ process CLASSIFY_SCVI {
     touch ${query_name}_subclass_cell_type.tsv
     touch ${query_name}_class_cell_type.tsv
     touch ${query_name}_family_cell_type.tsv
+    if [ "${params.organism}" = "homo_sapiens" ]; then touch ${query_name}_subclassvasc_cell_type.tsv; fi
     """
 }
