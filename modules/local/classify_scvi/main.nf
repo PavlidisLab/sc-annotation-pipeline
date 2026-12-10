@@ -4,8 +4,8 @@ process CLASSIFY_SCVI {
 
     conda "/home/rschwartz/anaconda3/envs/scanpyenv"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'docker://raschwaa/scanpyenv-minimal:latest' :
-        'raschwaa/scanpyenv-minimal:latest' }"
+        'docker://docker.io/raschwaa/scanpyenv-minimal@sha256:9ae49fec8b61b41ce74d3f5f4ce9d528f7bcbc7677db9cf34496a465523c9b53' :
+        'docker.io/raschwaa/scanpyenv-minimal@sha256:9ae49fec8b61b41ce74d3f5f4ce9d528f7bcbc7677db9cf34496a465523c9b53' }"
 
     input:
     tuple val(study_name), val(query_name), path(query_path), path(ref_path)
@@ -22,6 +22,8 @@ process CLASSIFY_SCVI {
     script:
     def args = task.ext.args ?: ''
     def ref_keys_str = ref_keys.join(' ')
+    // human only: subclass with vascular subclasses merged (the human Gemma default level)
+    def subclassvasc_flag = params.organism == 'homo_sapiens' ? '--subclassvasc' : ''
     """
     python ${projectDir}/bin/scvi_classify.py \\
         --query_path ${query_path} \\
@@ -29,6 +31,7 @@ process CLASSIFY_SCVI {
         --cutoff ${cutoff} \\
         --mapping_file ${mapping_file} \\
         --ref_keys ${ref_keys_str} \\
+        ${subclassvasc_flag} \\
         --classifier ${params.classifier} \\
         ${args}
     """
@@ -38,5 +41,6 @@ process CLASSIFY_SCVI {
     touch ${query_name}_subclass_cell_type.tsv
     touch ${query_name}_class_cell_type.tsv
     touch ${query_name}_family_cell_type.tsv
+    if [ "${params.organism}" = "homo_sapiens" ]; then touch ${query_name}_subclassvasc_cell_type.tsv; fi
     """
 }
