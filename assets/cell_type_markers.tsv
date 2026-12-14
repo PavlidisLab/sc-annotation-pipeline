@@ -48,7 +48,7 @@ lamp5 GABAergic cortical interneuron	LAMP5	LAMP5	GABAergic	homo_sapiens	subclass
 microglial cell	TMEM119, P2RY12	Microglia	Non-neuron	homo_sapiens	subclass
 oligodendrocyte precursor cell	PDGFRA	OPC	Non-neuron	homo_sapiens	subclass
 sncg GABAergic cortical interneuron	SNCG	SNCG	GABAergic	homo_sapiens	subclass
-near-projecting glutamatergic cortical neuron	FOXP2, TLE4, SLC17A8	L5/6 NP	Glutamatergic	homo_sapiens	subclass
+L5/6 near-projecting glutamatergic neuron	FOXP2, TLE4, SLC17A8	L5/6 NP	Glutamatergic	homo_sapiens	subclass
 L6b glutamatergic cortical neuron	CPLX3, CTGF, NXPH4	L6b	Glutamatergic	homo_sapiens	subclass
 chandelier pvalb GABAergic cortical interneuron	PVALB, VIPR2, UNC5B	Chandelier	GABAergic	homo_sapiens	subclass
 L5 extratelencephalic projecting glutamatergic cortical neuron	FEZF2, POU3F1, BCL6, ETV1, BCL11B	L5 ET	Glutamatergic	homo_sapiens	subclass

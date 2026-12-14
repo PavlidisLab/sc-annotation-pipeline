@@ -9,7 +9,7 @@ lamp5 GABAergic cortical interneuron	lamp5 GABAergic cortical interneuron	CL:402
 microglial cell	microglial cell	CL:0000129	microglial cell	CL:0000129	microglial cell	CL:0000129
 oligodendrocyte precursor cell	oligodendrocyte precursor cell	CL:0002453	oligodendrocyte precursor cell	CL:0002453	oligodendrocyte precursor cell	CL:0002453
 sncg GABAergic cortical interneuron	sncg GABAergic cortical interneuron	CL:4023015	sncg GABAergic cortical interneuron	CL:4023015	GABAergic interneuron	CL:0011005
-near-projecting glutamatergic cortical neuron	near-projecting glutamatergic cortical neuron	CL:4023012	deep layer non-IT		glutamatergic neuron	CL:0000679
+near-projecting glutamatergic cortical neuron	L5/6 near-projecting glutamatergic neuron	CL:4030067	deep layer non-IT		glutamatergic neuron	CL:0000679
 L6b glutamatergic cortical neuron	L6b glutamatergic cortical neuron	CL:4023038	deep layer non-IT		glutamatergic neuron	CL:0000679
 chandelier pvalb GABAergic cortical interneuron	chandelier pvalb GABAergic cortical interneuron	CL:4023036	chandelier pvalb GABAergic cortical interneuron	CL:4023036	GABAergic interneuron	CL:0011005
 caudal ganglionic eminence derived GABAergic cortical interneuron	PAX6 GABAergic cortical interneuron	CL:4042032	PAX6 GABAergic cortical interneuron	CL:4042032	GABAergic interneuron	CL:0011005
@@ -23,7 +23,7 @@ endothelial cell	endothelial cell	CL:0000115	brain vascular cell	CL:4023072	brai
 pericyte	pericyte	CL:0000669	brain vascular cell	CL:4023072	brain vascular cell	CL:4023072
 VIP GABAergic cortical interneuron	VIP GABAergic interneuron	CL:4023016	VIP GABAergic interneuron	CL:4023016	GABAergic interneuron	CL:0011005
 L2/3 intratelencephalic projecting glutamatergic neuron	L2/3-6 intratelencephalic projecting glutamatergic neuron	CL:4023040	L2/3-6 intratelencephalic projecting glutamatergic neuron	CL:4023040	glutamatergic neuron	CL:0000679
-L5/6 near-projecting glutamatergic neuron of the primary motor cortex	near-projecting glutamatergic cortical neuron	CL:4023012	deep layer non-IT		glutamatergic neuron	CL:0000679
+L5/6 near-projecting glutamatergic neuron of the primary motor cortex	L5/6 near-projecting glutamatergic neuron	CL:4030067	deep layer non-IT		glutamatergic neuron	CL:0000679
 L6 intratelencephalic projecting glutamatergic neuron of the primary motor cortex	L2/3-6 intratelencephalic projecting glutamatergic neuron	CL:4023040	L2/3-6 intratelencephalic projecting glutamatergic neuron	CL:4023040	glutamatergic neuron	CL:0000679
 inhibitory interneuron	sncg GABAergic cortical interneuron	CL:4023015	sncg GABAergic cortical interneuron	CL:4023015	GABAergic interneuron	CL:0011005
 macrophage	macrophage	CL:0000235	immune		immune
