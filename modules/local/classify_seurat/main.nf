@@ -22,8 +22,8 @@ process CLASSIFY_SEURAT {
     script:
     def args = task.ext.args ?: ''
     def ref_keys_str = ref_keys.join(' ')
-    // human only: subclass with vascular subclasses merged (the human Gemma default level)
-    def subclassvasc_flag = params.organism == 'homo_sapiens' ? '--subclassvasc' : ''
+    // human only: subclass with vascular subclasses and the four immune subclasses merged (the human Gemma default level)
+    def subclassmerged_flag = params.organism == 'homo_sapiens' ? '--subclassmerged' : ''
     """
     python ${projectDir}/bin/seurat_classify.py \\
         --query_path ${query_path} \\
@@ -31,7 +31,7 @@ process CLASSIFY_SEURAT {
         --cutoff ${cutoff} \\
         --mapping_file ${mapping_file} \\
         --ref_keys ${ref_keys_str} \\
-        ${subclassvasc_flag} \\
+        ${subclassmerged_flag} \\
         ${args}
     """
 
@@ -40,6 +40,6 @@ process CLASSIFY_SEURAT {
     touch ${query_name}_subclass_cell_type.tsv
     touch ${query_name}_class_cell_type.tsv
     touch ${query_name}_family_cell_type.tsv
-    if [ "${params.organism}" = "homo_sapiens" ]; then touch ${query_name}_subclassvasc_cell_type.tsv; fi
+    if [ "${params.organism}" = "homo_sapiens" ]; then touch ${query_name}_subclassmerged_cell_type.tsv; fi
     """
 }
