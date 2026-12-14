@@ -3,6 +3,22 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### `Changed`
+
+- `assets/cell_type_markers.tsv` marker genes (QC heatmaps only; no effect on classification):
+  - Human B cell: MS4A1 (was EBF1, IGKC)
+  - Human subclassmerged leukocyte: SKAP1, ITK, CD163 (was the PTPRC placeholder; checked on PsychENCODE MultiomeBrain)
+  - Mouse neural progenitor cell: Dcx, Dlx2, Eomes, Neurod1 at all three levels (were Hes5, Nes, Sox2)
+  - Mouse hippocampus, chosen by specificity in the mouse reference: CA1-ProS Fibcd1, Wfs1 (were Satb2, Glipr, Dlk1, Dcn), CA3 Bok, Nectin3 (were Bok, Fxydz), DG C1ql2, Dsp (was Prox1)
+  - L6b: CTGF/Ctgf renamed to its current symbol CCN2/Ccn2
+
+### `Fixed`
+
+- Human subclass marker rows under the pipeline labels `corticothalamic-projecting glutamatergic cortical neuron` and `PAX6 GABAergic cortical interneuron`, which the subclass heatmap had missed; every label at every level now gets a heatmap row
+- Removed mouse marker rows with no pipeline label and invalid genes (T cell, mature NK T cell, L4 RSP-ACA)
+
 ## v2.3.0 - 2026-12-13
 
 ### `Added`
