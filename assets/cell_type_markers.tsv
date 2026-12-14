@@ -62,6 +62,24 @@ macrophage	F13A1, COLEC12	Macrophage	Immune	homo_sapiens	subclass
 myeloid cell	LSP1, LYZ	Myeloid	Immune	homo_sapiens	subclass
 B cell	EBF1, IGKC	B cell	Immune	homo_sapiens	subclass
 T cell	SKAP1, CD247	T cell	Immune	homo_sapiens	subclass
+L2/3-6 intratelencephalic projecting glutamatergic neuron	CUX2, LHX2, RORB	L2/3-6 IT	Glutamatergic	homo_sapiens	subclassmerged
+L5 extratelencephalic projecting glutamatergic cortical neuron	FEZF2, POU3F1, BCL6, ETV1, BCL11B	L5 ET	Glutamatergic	homo_sapiens	subclassmerged
+L6b glutamatergic cortical neuron	CPLX3, CTGF, NXPH4	L6b	Glutamatergic	homo_sapiens	subclassmerged
+VIP GABAergic interneuron	VIP	VIP	GABAergic	homo_sapiens	subclassmerged
+astrocyte	GFAP, AQP4	Astrocyte	Non-neuron	homo_sapiens	subclassmerged
+brain vascular cell	CLDN5, PDGFRB	Vascular	Non-neuron	homo_sapiens	subclassmerged
+chandelier pvalb GABAergic cortical interneuron	PVALB, VIPR2, UNC5B	Chandelier	GABAergic	homo_sapiens	subclassmerged
+lamp5 GABAergic cortical interneuron	LAMP5	LAMP5	GABAergic	homo_sapiens	subclassmerged
+leukocyte	PTPRC	Leukocyte	Immune	homo_sapiens	subclassmerged
+microglial cell	TMEM119, P2RY12	Microglia	Non-neuron	homo_sapiens	subclassmerged
+near-projecting glutamatergic cortical neuron	FOXP2, TLE4, SLC17A8	L5/6 NP	Glutamatergic	homo_sapiens	subclassmerged
+oligodendrocyte	MOG	Oligodendrocyte	Non-neuron	homo_sapiens	subclassmerged
+oligodendrocyte precursor cell	PDGFRA	OPC	Non-neuron	homo_sapiens	subclassmerged
+pvalb GABAergic cortical interneuron	PVALB	PVALB	GABAergic	homo_sapiens	subclassmerged
+sncg GABAergic cortical interneuron	SNCG	SNCG	GABAergic	homo_sapiens	subclassmerged
+sst GABAergic cortical interneuron	SST	SST	GABAergic	homo_sapiens	subclassmerged
+corticothalamic-projecting glutamatergic cortical neuron	FOXP2, TLE4, SEMA3E	L6 CT	Glutamatergic	homo_sapiens	subclassmerged
+PAX6 GABAergic cortical interneuron	PAX6	PAX6	GABAergic	homo_sapiens	subclassmerged
 GABAergic interneuron	Gad1, Gad2	GABAergic	GABAergic	mus_musculus	family
 glutamatergic neuron	Slc17a7, Slc17a6	Glutamatergic	Glutamatergic	mus_musculus	family
 astrocyte	Gfap, Aqp4	Astrocyte	Non-neuron	mus_musculus	family
