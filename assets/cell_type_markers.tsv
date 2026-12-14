@@ -12,7 +12,7 @@ L6 corticothalamic-projecting glutamatergic cortical neuron	Foxp2, Tle4, Sema3e	
 L6 intratelencephalic projecting glutamatergic neuron	Cux2, Lhx2, Rorb, Sema3e	L6 IT	Glutamatergic	mus_musculus	subclass
 L5/6 near-projecting glutamatergic neuron	Foxp2, Tle4, Slc17a8	L5/6 NP	Glutamatergic	mus_musculus	subclass
 L5 extratelencephalic projecting glutamatergic cortical neuron	Fezf2, Pou3f1, Bcl6, Etv1, Bcl11b	L5 ET	Glutamatergic	mus_musculus	subclass
-L6b glutamatergic cortical neuron	Cplx3, Ctgf, Nxph4	L6b	Glutamatergic	mus_musculus	subclass
+L6b glutamatergic cortical neuron	Cplx3, Ccn2, Nxph4	L6b	Glutamatergic	mus_musculus	subclass
 subiculum-prosubiculum hippocampal neuron	Fn1	Sub-ProS	Glutamatergic	mus_musculus	subclass
 astrocyte	Gfap, Aqp4	Astrocyte	Non-neuron	mus_musculus	subclass
 Cajal-Retzius cell	Reln	Cajal-Retzius cell	Glutamatergic	mus_musculus	subclass
@@ -49,7 +49,7 @@ microglial cell	TMEM119, P2RY12	Microglia	Non-neuron	homo_sapiens	subclass
 oligodendrocyte precursor cell	PDGFRA	OPC	Non-neuron	homo_sapiens	subclass
 sncg GABAergic cortical interneuron	SNCG	SNCG	GABAergic	homo_sapiens	subclass
 L5/6 near-projecting glutamatergic neuron	FOXP2, TLE4, SLC17A8	L5/6 NP	Glutamatergic	homo_sapiens	subclass
-L6b glutamatergic cortical neuron	CPLX3, CTGF, NXPH4	L6b	Glutamatergic	homo_sapiens	subclass
+L6b glutamatergic cortical neuron	CPLX3, CCN2, NXPH4	L6b	Glutamatergic	homo_sapiens	subclass
 chandelier pvalb GABAergic cortical interneuron	PVALB, VIPR2, UNC5B	Chandelier	GABAergic	homo_sapiens	subclass
 L5 extratelencephalic projecting glutamatergic cortical neuron	FEZF2, POU3F1, BCL6, ETV1, BCL11B	L5 ET	Glutamatergic	homo_sapiens	subclass
 L6 corticothalamic-projecting glutamatergic cortical neuron	FOXP2, TLE4, SEMA3E	L6 CT	Glutamatergic	homo_sapiens	subclass
@@ -65,7 +65,7 @@ T cell	SKAP1, CD247	T cell	Immune	homo_sapiens	subclass
 PAX6 GABAergic cortical interneuron	PAX6	PAX6	GABAergic	homo_sapiens	subclass
 L2/3-6 intratelencephalic projecting glutamatergic neuron	CUX2, LHX2, RORB	L2/3-6 IT	Glutamatergic	homo_sapiens	subclassmerged
 L5 extratelencephalic projecting glutamatergic cortical neuron	FEZF2, POU3F1, BCL6, ETV1, BCL11B	L5 ET	Glutamatergic	homo_sapiens	subclassmerged
-L6b glutamatergic cortical neuron	CPLX3, CTGF, NXPH4	L6b	Glutamatergic	homo_sapiens	subclassmerged
+L6b glutamatergic cortical neuron	CPLX3, CCN2, NXPH4	L6b	Glutamatergic	homo_sapiens	subclassmerged
 VIP GABAergic interneuron	VIP	VIP	GABAergic	homo_sapiens	subclassmerged
 astrocyte	GFAP, AQP4	Astrocyte	Non-neuron	homo_sapiens	subclassmerged
 brain vascular cell	CLDN5, PDGFRB	Vascular	Non-neuron	homo_sapiens	subclassmerged
