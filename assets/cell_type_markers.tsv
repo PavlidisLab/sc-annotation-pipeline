@@ -20,8 +20,8 @@ L6 intratelencephalic projecting Car3 glutamatergic neuron	Car3	L6 Car3	Glutamat
 corticothalamic-projecting glutamatergic cortical neuron	Foxp2, Tle4, Sema3e	CT	Glutamatergic	mus_musculus	subclass
 endothelial cell	Flt1	Endothelial	Non-neuron	mus_musculus	subclass
 ependymal cell	Tuba1a, Foxj1	Ependymal	Non-neuron	mus_musculus	subclass
-dentate gyrus neuron	Prox1	DG	Glutamatergic	mus_musculus	subclass
-CA3 hippocampal neuron	Bok	CA3	Glutamatergic	mus_musculus	subclass
+dentate gyrus neuron	C1ql2, Dsp	DG	Glutamatergic	mus_musculus	subclass
+CA3 hippocampal neuron	Bok, Nectin3	CA3	Glutamatergic	mus_musculus	subclass
 CA2-IG-FC hippocampal neuron	Amigo2, Ramp3	CA2-IG-FC	Glutamatergic	mus_musculus	subclass
 near-projecting glutamatergic cortical neuron	Foxp2, Tle4, Slc17a8	L5/6 NP	Glutamatergic	mus_musculus	subclass
 vascular leptomeningeal cell	Dcn, Lum, Col1a1, Col5a1	VLMC	Non-neuron	mus_musculus	subclass
@@ -31,7 +31,7 @@ neuroepithelial stem cell	Hes5, Nes, Sox2	Neuroepithelial stem cell	Neurogliobla
 oligodendrocyte	Mog	Oligodendrocyte	Non-neuron	mus_musculus	subclass
 oligodendrocyte precursor cell	Pdgfra	OPC	Non-neuron	mus_musculus	subclass
 pericyte	Pdgfrb, Rgs5	Pericyte	Non-neuron	mus_musculus	subclass
-CA1-prosubiculum hippocampal neuron	Satb2, Dlk1, Dcn	CA1-ProS	Glutamatergic	mus_musculus	subclass
+CA1-prosubiculum hippocampal neuron	Fibcd1, Wfs1	CA1-ProS	Glutamatergic	mus_musculus	subclass
 smooth muscle cell	Acta2	Smooth muscle cell	Non-neuron	mus_musculus	subclass
 sst chodl GABAergic cortical interneuron	Chodl	SST	GABAergic	mus_musculus	subclass
 CD8-positive, alpha-beta T cell	Cd8a	CD8+ T cell	Non-neuron	mus_musculus	subclass
