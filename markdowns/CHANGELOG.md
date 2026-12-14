@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Human subclass marker rows under the pipeline labels `corticothalamic-projecting glutamatergic cortical neuron` and `PAX6 GABAergic cortical interneuron`, which the subclass heatmap had missed; every label at every level now gets a heatmap row
 - Removed mouse marker rows with no pipeline label and invalid genes (T cell, mature NK T cell, L4 RSP-ACA)
+- Removed the remaining mouse marker rows whose cell type is not a pipeline label at their level (11 subclass rows, and `neuron` at class and family)
 
 ## v2.3.0 - 2026-12-13
 
