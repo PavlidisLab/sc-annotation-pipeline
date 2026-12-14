@@ -242,7 +242,7 @@ nextflow run main.nf -profile conda -work-dir /scratch/my_workdir ...
 | `--cutoff` | Min probability (rf, knn) or top Seurat prediction score (seurat) to assign a label | `0` |
 | `--seed` | Random seed | `42` |
 | `--process_samples` | Process samples individually | `false` |
-| `--preferredCtaLevel` | Preferred annotation level | `class` |
+| `--preferredCtaLevel` | Preferred annotation level (`subclass`, `subclassvasc`, `class`, `family`); `params.hs.json` uses `subclassvasc` (human only: subclass with vascular subclasses merged into brain vascular cell), `params.mm.json` uses `family` | `class` |
 | `--seurat_normalization` | Seurat normalization (`SCT` or `LogNormalize`) | `SCT` |
 | `--seurat_dims` | PCA dimensions for anchors | `50` |
 | `--seurat_nfeatures` | Variable features | `2000` |
