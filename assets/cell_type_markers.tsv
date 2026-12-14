@@ -4,7 +4,7 @@ pvalb GABAergic cortical interneuron	Pvalb	PVALB	GABAergic	mus_musculus	subclass
 sst GABAergic cortical interneuron	Sst	SST	GABAergic	mus_musculus	subclass
 lamp5 GABAergic cortical interneuron	Lamp5	LAMP5	GABAergic	mus_musculus	subclass
 sncg GABAergic cortical interneuron	Sncg	SNCG	GABAergic	mus_musculus	subclass
-neural progenitor cell	Hes5, Nes, Sox2, Dlx2	Neural progenitor cell	Neuroglioblast	mus_musculus	subclass
+neural progenitor cell	Dcx, Dlx2, Eomes, Neurod1	Neural progenitor cell	Neuroglioblast	mus_musculus	subclass
 L4/5 intratelencephalic projecting glutamatergic neuron	Rorb	L4/5 IT	Glutamatergic	mus_musculus	subclass
 L2/3 intratelencephalic projecting glutamatergic neuron	Cux2, Lhx2	L2/3 IT	Glutamatergic	mus_musculus	subclass
 L2/3-6 intratelencephalic projecting glutamatergic neuron	Cux2, Lhx2, Rorb, Slc30a3	L2/3-6 IT	Glutamatergic	mus_musculus	subclass
@@ -87,7 +87,7 @@ oligodendrocyte	Mbp, Mog, Plp1	Oligodendrocyte	Non-neuron	mus_musculus	family
 oligodendrocyte precursor cell	Pdgfra, Cspg4	OPC	Non-neuron	mus_musculus	family
 central nervous system macrophage	Ptprc, Mrc1, Tmem119, P2ry12	CNS macrophage	Non-neuron	mus_musculus	family
 brain vascular cell	Cldn5, Flt1, Pdgfrb	Vascular	Non-neuron	mus_musculus	family
-neural progenitor cell	Sox2, Nes, Hes5	Neural progenitor cell	Neuroglioblast	mus_musculus	family
+neural progenitor cell	Dcx, Dlx2, Eomes, Neurod1	Neural progenitor cell	Neuroglioblast	mus_musculus	family
 GABAergic interneuron	GAD1, GAD2	GABAergic	GABAergic	homo_sapiens	family
 glutamatergic neuron	SLC17A7, SLC17A6	Glutamatergic	Glutamatergic	homo_sapiens	family
 astrocyte	GFAP, AQP4	Astrocyte	Non-neuron	homo_sapiens	family
@@ -111,7 +111,7 @@ central nervous system macrophage	Mrc1, Pf4	Macrophage	Non-neuron	mus_musculus	c
 microglial cell	Tmem119, P2ry12	Microglia	Non-neuron	mus_musculus	class
 oligodendrocyte	Mog, Mbp	Oligodendrocyte	Non-neuron	mus_musculus	class
 oligodendrocyte precursor cell	Pdgfra	OPC	Non-neuron	mus_musculus	class
-neural progenitor cell	Sox2, Nes	Neural progenitor cell	Neuroglioblast	mus_musculus	class
+neural progenitor cell	Dcx, Dlx2, Eomes, Neurod1	Neural progenitor cell	Neuroglioblast	mus_musculus	class
 VIP GABAergic interneuron	VIP	VIP	GABAergic	homo_sapiens	class
 pvalb GABAergic cortical interneuron	PVALB	PVALB	GABAergic	homo_sapiens	class
 chandelier pvalb GABAergic cortical interneuron	PVALB, VIPR2	Chandelier	GABAergic	homo_sapiens	class
