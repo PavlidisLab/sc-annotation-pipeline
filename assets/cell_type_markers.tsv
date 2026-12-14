@@ -70,7 +70,7 @@ astrocyte	GFAP, AQP4	Astrocyte	Non-neuron	homo_sapiens	subclassmerged
 brain vascular cell	CLDN5, PDGFRB	Vascular	Non-neuron	homo_sapiens	subclassmerged
 chandelier pvalb GABAergic cortical interneuron	PVALB, VIPR2, UNC5B	Chandelier	GABAergic	homo_sapiens	subclassmerged
 lamp5 GABAergic cortical interneuron	LAMP5	LAMP5	GABAergic	homo_sapiens	subclassmerged
-leukocyte	PTPRC	Leukocyte	Immune	homo_sapiens	subclassmerged
+leukocyte	SKAP1, ITK, CD163	Leukocyte	Immune	homo_sapiens	subclassmerged
 microglial cell	TMEM119, P2RY12	Microglia	Non-neuron	homo_sapiens	subclassmerged
 L5/6 near-projecting glutamatergic neuron	FOXP2, TLE4, SLC17A8	L5/6 NP	Glutamatergic	homo_sapiens	subclassmerged
 oligodendrocyte	MOG	Oligodendrocyte	Non-neuron	homo_sapiens	subclassmerged
