@@ -1,14 +1,21 @@
 """Sensitivity and specificity of the QC heatmap markers in assets/cell_type_markers.tsv, measured on the
-pipeline reference (raw counts, 100 cells per subclass).
+pipeline reference (raw counts, up to 500 cells per subclass).
 
 For each marker row (organism, level, cell type):
   sensitivity = fraction of cells of that type with at least one marker gene detected (counts > 0)
   specificity = mean over the row's genes of the fraction of all other cells at that level not detecting the gene
 
-References live in MARKER_REF_DIR (default /space/grp/rschwartz/rschwartz/marker-test-refs/<organism>.h5ad,
-copies of the AGGREGATED reference built by the human and mouse runs).
-Types with fewer than MIN_CELLS cells in the reference are skipped. Rows listed in KNOWN_WEAK are expected to
-fail and are marked strict xfail, so fixing a row (or breaking a good one) shows up.
+References live in MARKER_REF_DIR (default /space/grp/rschwartz/rschwartz/marker-test-refs/<organism>.h5ad).
+Each is a copy of the AGGREGATED reference (reference/refs/AGGREGATED.h5ad in the run's outdir) that a full
+run writes with params.hs.json or params.mm.json, so it holds every collection in that file's ref_collections
+(three human, two mouse). Do not use a reference from a test profile. To refresh them:
+  nextflow run main.nf -profile singularity -params-file params.hs.json --study_paths <any study> \
+      --use_gemma false --upload_gemma false
+  cp results/homo_sapiens_*/reference/refs/AGGREGATED.h5ad $MARKER_REF_DIR/homo_sapiens.h5ad
+and the same with params.mm.json for mus_musculus.h5ad, then rerun this file and update KNOWN_WEAK.
+Types with fewer than MIN_CELLS cells in the reference are skipped, as are rows with a gene missing from the
+reference. Rows listed in KNOWN_WEAK are expected to fail and are marked strict xfail, so fixing a row (or
+breaking a good one) shows up.
 
 Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python -m pytest -s tests/test_marker_performance.py
 """
@@ -28,28 +35,21 @@ REF_DIR = os.environ.get("MARKER_REF_DIR", "/space/grp/rschwartz/rschwartz/marke
 MIN_CELLS = 20
 MIN_SENSITIVITY = 0.5
 MIN_SPECIFICITY = 0.7
-# (organism, level, cell_type): measured on the 2024-07-01 reference. Shared deep layer genes (FOXP2, TLE4) and
-# low expressed genes (SNCG, PVALB) are the main causes.
+# (organism, level, cell_type): measured on the 2024-07-01 AGGREGATED references built with params.hs.json
+# (three collections) and params.mm.json (two collections). Low detection of single genes (SNCG, PVALB, Prox1,
+# LSP1/LYZ, Mrc1/Pf4) and shared deep layer genes (Foxp2, Tle4) are the causes.
 KNOWN_WEAK = {
-    ("homo_sapiens", "class", "pvalb GABAergic cortical interneuron"): "sensitivity 0.46",
-    ("homo_sapiens", "class", "sncg GABAergic cortical interneuron"): "sensitivity 0.07",
-    ("homo_sapiens", "subclass", "L6 corticothalamic-projecting glutamatergic cortical neuron"): "specificity 0.67",
-    ("homo_sapiens", "subclass", "pvalb GABAergic cortical interneuron"): "sensitivity 0.46",
-    ("homo_sapiens", "subclass", "sncg GABAergic cortical interneuron"): "sensitivity 0.07",
-    ("homo_sapiens", "subclassmerged", "L6 corticothalamic-projecting glutamatergic cortical neuron"): "specificity 0.67",
-    ("homo_sapiens", "subclassmerged", "pvalb GABAergic cortical interneuron"): "sensitivity 0.46",
-    ("homo_sapiens", "subclassmerged", "sncg GABAergic cortical interneuron"): "sensitivity 0.07",
-    ("mus_musculus", "class", "Cajal-Retzius cell"): "specificity 0.67",
-    ("mus_musculus", "class", "deep layer non-IT"): "specificity 0.49",
+    ("homo_sapiens", "class", "pvalb GABAergic cortical interneuron"): "sensitivity 0.49",
+    ("homo_sapiens", "class", "sncg GABAergic cortical interneuron"): "sensitivity 0.05",
+    ("homo_sapiens", "subclass", "myeloid cell"): "sensitivity 0.42",
+    ("homo_sapiens", "subclass", "pvalb GABAergic cortical interneuron"): "sensitivity 0.49",
+    ("homo_sapiens", "subclass", "sncg GABAergic cortical interneuron"): "sensitivity 0.05",
+    ("homo_sapiens", "subclassmerged", "pvalb GABAergic cortical interneuron"): "sensitivity 0.49",
+    ("homo_sapiens", "subclassmerged", "sncg GABAergic cortical interneuron"): "sensitivity 0.05",
+    ("mus_musculus", "class", "central nervous system macrophage"): "sensitivity 0.07",
     ("mus_musculus", "class", "hippocampal neuron"): "sensitivity 0.27",
-    ("mus_musculus", "class", "lamp5 GABAergic cortical interneuron"): "specificity 0.61",
-    ("mus_musculus", "class", "oligodendrocyte"): "specificity 0.67",
-    ("mus_musculus", "subclass", "CA3 hippocampal neuron"): "specificity 0.61",
-    ("mus_musculus", "subclass", "Cajal-Retzius cell"): "specificity 0.67",
-    ("mus_musculus", "subclass", "L5 extratelencephalic projecting glutamatergic cortical neuron"): "specificity 0.57",
-    ("mus_musculus", "subclass", "corticothalamic-projecting glutamatergic cortical neuron"): "specificity 0.28",
-    ("mus_musculus", "subclass", "lamp5 GABAergic cortical interneuron"): "specificity 0.61",
-    ("mus_musculus", "subclass", "near-projecting glutamatergic cortical neuron"): "specificity 0.47",
+    ("mus_musculus", "subclass", "central nervous system macrophage"): "sensitivity 0.07",
+    ("mus_musculus", "subclass", "corticothalamic-projecting glutamatergic cortical neuron"): "specificity 0.69",
 }
 
 MARKERS = pd.read_csv(os.path.join(ROOT, "assets", "cell_type_markers.tsv"), sep="\t")
