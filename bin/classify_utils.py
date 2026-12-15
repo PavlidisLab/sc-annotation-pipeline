@@ -163,15 +163,11 @@ def aggregate_labels(query: pd.DataFrame, mapping_df: pd.DataFrame, ref_keys: li
 # Subclasses whose class term is a key here take that class label and term.
 SUBCLASSMERGED_CLASSES = {
     "CL:4023072": ("brain vascular cell", "CL:4023072"),  # endothelial, pericyte, VLMC, smooth muscle, erythroid
+    "CL:0000738": ("leukocyte", "CL:0000738"),  # B cell, T cell, macrophage, myeloid cell
 }
-# Subclasses listed here take the given label and term. Leukocyte is not their class term (their class,
-# "immune", has none), so the target is named explicitly. Microglia (CL:0000129) are not merged.
-SUBCLASSMERGED_SUBCLASSES = {
-    "CL:0000236": ("leukocyte", "CL:0000738"),  # B cell
-    "CL:0000084": ("leukocyte", "CL:0000738"),  # T cell
-    "CL:0000235": ("leukocyte", "CL:0000738"),  # macrophage
-    "CL:0000763": ("leukocyte", "CL:0000738"),  # myeloid cell
-}
+# Subclasses listed here (by term) take the given label and term regardless of class. Currently none: leukocyte
+# is the class term of the immune subclasses. Microglia (CL:0000129) are not merged.
+SUBCLASSMERGED_SUBCLASSES = {}
 SUBCLASSMERGED_KEY = "subclassmerged_cell_type"
 
 

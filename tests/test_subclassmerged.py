@@ -67,3 +67,11 @@ def test_conflict_raises():
     extra["class_cell_type"], extra["class_cell_type_uri"] = "astrocyte", "CL:0000127"
     with pytest.raises(ValueError):
         subclassmerged_map(pd.concat([bad, extra]))
+
+
+def test_immune_class_and_family_are_leukocyte():
+    imm = HS[HS["subclass_cell_type"].isin(IMMUNE)]
+    for col in ("class_cell_type", "family_cell_type"):
+        assert set(imm[col]) == {"leukocyte"}
+        assert set(imm[col + "_uri"]) == {"CL:0000738"}
+    assert "immune" not in set(HS["class_cell_type"]) | set(HS["family_cell_type"])
