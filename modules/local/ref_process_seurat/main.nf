@@ -2,7 +2,7 @@ process REF_PROCESS_SEURAT {
     tag "$h5ad_file.baseName"
     label 'process_high'
 
-    conda "/home/rschwartz/anaconda3/envs/r4.3"
+    conda "${params.conda_envs}/r4.3"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
         'docker://docker.io/raschwaa/r4.3-seurat@sha256:127b9a7bb020b97dd24db58e8d88df7dccc628a03e088867ef4ad9148c91332d' :
         'docker.io/raschwaa/r4.3-seurat@sha256:127b9a7bb020b97dd24db58e8d88df7dccc628a03e088867ef4ad9148c91332d' }"
