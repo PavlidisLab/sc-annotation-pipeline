@@ -39,7 +39,7 @@ MIN_SENSITIVITY = 0.5
 MIN_SPECIFICITY = 0.7
 # (organism, level, cell_type): measured on the 2024-07-01 AGGREGATED references built with params.hs.json
 # (three collections) and params.mm.json (two collections). Low detection of single genes (SNCG, PVALB, Prox1,
-# LSP1/LYZ, Mrc1/Pf4) and shared deep layer genes (Foxp2, Tle4) are the causes.
+# LSP1/LYZ, Mrc1) is the cause.
 KNOWN_WEAK = {
     ("homo_sapiens", "class", "pvalb GABAergic cortical interneuron"): "sensitivity 0.49",
     ("homo_sapiens", "class", "sncg GABAergic cortical interneuron"): "sensitivity 0.05",
@@ -51,7 +51,6 @@ KNOWN_WEAK = {
     ("mus_musculus", "class", "central nervous system macrophage"): "sensitivity 0.07",
     ("mus_musculus", "class", "hippocampal neuron"): "sensitivity 0.27",
     ("mus_musculus", "subclass", "central nervous system macrophage"): "sensitivity 0.07",
-    ("mus_musculus", "subclass", "corticothalamic-projecting glutamatergic cortical neuron"): "specificity 0.69",
 }
 
 MARKERS = pd.read_csv(os.path.join(ROOT, "assets", "cell_type_markers.tsv"), sep="\t")

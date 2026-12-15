@@ -5,6 +5,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### `Changed`
+
+- QC heatmap markers trimmed in `assets/cell_type_markers.tsv`: 66 of 116 rows now keep the best one or two of their existing genes, ranked by sensitivity and specificity on the 2024-07-01 `AGGREGATED` references (226 genes in total, now 122). No genes were added. The markers feed only the QC heatmaps and do not affect classification. Mouse corticothalamic neurons now pass with Foxp2 alone, so that row left `KNOWN_WEAK` in `tests/test_marker_performance.py`. The proposal, per-row numbers and script are in `/space/grp/rschwartz/rschwartz/marker-trim-proposal/`
+
 ## v2.3.0 - 2026-12-15
 
 ### `Added`

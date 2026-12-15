@@ -4,85 +4,85 @@ pvalb GABAergic cortical interneuron	Pvalb	PVALB	GABAergic	mus_musculus	subclass
 sst GABAergic cortical interneuron	Sst	SST	GABAergic	mus_musculus	subclass
 lamp5 GABAergic cortical interneuron	Lamp5	LAMP5	GABAergic	mus_musculus	subclass
 sncg GABAergic cortical interneuron	Sncg	SNCG	GABAergic	mus_musculus	subclass
-neural progenitor cell	Dcx, Dlx2, Eomes, Neurod1	Neural progenitor cell	Neuroglioblast	mus_musculus	subclass
-L2/3-6 intratelencephalic projecting glutamatergic neuron	Cux2, Lhx2, Rorb, Slc30a3	L2/3-6 IT	Glutamatergic	mus_musculus	subclass
-L5 extratelencephalic projecting glutamatergic cortical neuron	Fezf2, Pou3f1, Bcl6, Etv1, Bcl11b	L5 ET	Glutamatergic	mus_musculus	subclass
-L6b glutamatergic cortical neuron	Cplx3, Ccn2, Nxph4	L6b	Glutamatergic	mus_musculus	subclass
+neural progenitor cell	Dcx	Neural progenitor cell	Neuroglioblast	mus_musculus	subclass
+L2/3-6 intratelencephalic projecting glutamatergic neuron	Slc30a3	L2/3-6 IT	Glutamatergic	mus_musculus	subclass
+L5 extratelencephalic projecting glutamatergic cortical neuron	Pou3f1	L5 ET	Glutamatergic	mus_musculus	subclass
+L6b glutamatergic cortical neuron	Cplx3	L6b	Glutamatergic	mus_musculus	subclass
 subiculum-prosubiculum hippocampal neuron	Fn1	Sub-ProS	Glutamatergic	mus_musculus	subclass
-astrocyte	Gfap, Aqp4	Astrocyte	Non-neuron	mus_musculus	subclass
+astrocyte	Aqp4	Astrocyte	Non-neuron	mus_musculus	subclass
 Cajal-Retzius cell	Reln	Cajal-Retzius cell	Glutamatergic	mus_musculus	subclass
-corticothalamic-projecting glutamatergic cortical neuron	Foxp2, Tle4, Sema3e	CT	Glutamatergic	mus_musculus	subclass
+corticothalamic-projecting glutamatergic cortical neuron	Foxp2	CT	Glutamatergic	mus_musculus	subclass
 endothelial cell	Flt1	Endothelial	Non-neuron	mus_musculus	subclass
-dentate gyrus neuron	C1ql2, Dsp	DG	Glutamatergic	mus_musculus	subclass
-CA3 hippocampal neuron	Bok, Nectin3	CA3	Glutamatergic	mus_musculus	subclass
-CA2-IG-FC hippocampal neuron	Amigo2, Ramp3	CA2-IG-FC	Glutamatergic	mus_musculus	subclass
-near-projecting glutamatergic cortical neuron	Foxp2, Tle4, Slc17a8	L5/6 NP	Glutamatergic	mus_musculus	subclass
-vascular leptomeningeal cell	Dcn, Lum, Col1a1, Col5a1	VLMC	Non-neuron	mus_musculus	subclass
-central nervous system macrophage	Mrc1, Pf4	Macrophage	Non-neuron	mus_musculus	subclass
-microglial cell	Tmem119, P2ry12	Microglia	Non-neuron	mus_musculus	subclass
+dentate gyrus neuron	C1ql2	DG	Glutamatergic	mus_musculus	subclass
+CA3 hippocampal neuron	Nectin3	CA3	Glutamatergic	mus_musculus	subclass
+CA2-IG-FC hippocampal neuron	Amigo2	CA2-IG-FC	Glutamatergic	mus_musculus	subclass
+near-projecting glutamatergic cortical neuron	Foxp2	L5/6 NP	Glutamatergic	mus_musculus	subclass
+vascular leptomeningeal cell	Dcn	VLMC	Non-neuron	mus_musculus	subclass
+central nervous system macrophage	Mrc1	Macrophage	Non-neuron	mus_musculus	subclass
+microglial cell	P2ry12	Microglia	Non-neuron	mus_musculus	subclass
 oligodendrocyte	Mog	Oligodendrocyte	Non-neuron	mus_musculus	subclass
 oligodendrocyte precursor cell	Pdgfra	OPC	Non-neuron	mus_musculus	subclass
-pericyte	Pdgfrb, Rgs5	Pericyte	Non-neuron	mus_musculus	subclass
-CA1-prosubiculum hippocampal neuron	Fibcd1, Wfs1	CA1-ProS	Glutamatergic	mus_musculus	subclass
+pericyte	Pdgfrb	Pericyte	Non-neuron	mus_musculus	subclass
+CA1-prosubiculum hippocampal neuron	Fibcd1	CA1-ProS	Glutamatergic	mus_musculus	subclass
 smooth muscle cell	Acta2	Smooth muscle cell	Non-neuron	mus_musculus	subclass
-L2/3-6 intratelencephalic projecting glutamatergic neuron	CUX2, LHX2, RORB	L2/3-6 IT	Glutamatergic	homo_sapiens	subclass
+L2/3-6 intratelencephalic projecting glutamatergic neuron	CUX2	L2/3-6 IT	Glutamatergic	homo_sapiens	subclass
 oligodendrocyte	MOG	Oligodendrocyte	Non-neuron	homo_sapiens	subclass
 pvalb GABAergic cortical interneuron	PVALB	PVALB	GABAergic	homo_sapiens	subclass
 VIP GABAergic interneuron	VIP	VIP	GABAergic	homo_sapiens	subclass
 sst GABAergic cortical interneuron	SST	SST	GABAergic	homo_sapiens	subclass
-astrocyte	GFAP, AQP4	Astrocyte	Non-neuron	homo_sapiens	subclass
+astrocyte	AQP4	Astrocyte	Non-neuron	homo_sapiens	subclass
 lamp5 GABAergic cortical interneuron	LAMP5	LAMP5	GABAergic	homo_sapiens	subclass
-microglial cell	TMEM119, P2RY12	Microglia	Non-neuron	homo_sapiens	subclass
+microglial cell	P2RY12	Microglia	Non-neuron	homo_sapiens	subclass
 oligodendrocyte precursor cell	PDGFRA	OPC	Non-neuron	homo_sapiens	subclass
 sncg GABAergic cortical interneuron	SNCG	SNCG	GABAergic	homo_sapiens	subclass
-L5/6 near-projecting glutamatergic neuron	FOXP2, TLE4, SLC17A8	L5/6 NP	Glutamatergic	homo_sapiens	subclass
-L6b glutamatergic cortical neuron	CPLX3, CCN2, NXPH4	L6b	Glutamatergic	homo_sapiens	subclass
-chandelier pvalb GABAergic cortical interneuron	PVALB, VIPR2, UNC5B	Chandelier	GABAergic	homo_sapiens	subclass
-L5 extratelencephalic projecting glutamatergic cortical neuron	FEZF2, POU3F1, BCL6, ETV1, BCL11B	L5 ET	Glutamatergic	homo_sapiens	subclass
-L6 corticothalamic-projecting glutamatergic cortical neuron	FOXP2, TLE4, SEMA3E	L6 CT	Glutamatergic	homo_sapiens	subclass
-vascular leptomeningeal cell	DCN, LUM, COL1A1, COL5A1	VLMC	Non-neuron	homo_sapiens	subclass
+L5/6 near-projecting glutamatergic neuron	FOXP2	L5/6 NP	Glutamatergic	homo_sapiens	subclass
+L6b glutamatergic cortical neuron	CCN2	L6b	Glutamatergic	homo_sapiens	subclass
+chandelier pvalb GABAergic cortical interneuron	PVALB, UNC5B	Chandelier	GABAergic	homo_sapiens	subclass
+L5 extratelencephalic projecting glutamatergic cortical neuron	FEZF2	L5 ET	Glutamatergic	homo_sapiens	subclass
+L6 corticothalamic-projecting glutamatergic cortical neuron	SEMA3E	L6 CT	Glutamatergic	homo_sapiens	subclass
+vascular leptomeningeal cell	DCN	VLMC	Non-neuron	homo_sapiens	subclass
 endothelial cell	FLT1	Endothelial	Non-neuron	homo_sapiens	subclass
-pericyte	PDGFRB, RGS5	Pericyte	Non-neuron	homo_sapiens	subclass
+pericyte	PDGFRB	Pericyte	Non-neuron	homo_sapiens	subclass
 smooth muscle cell	ACTA2	Smooth muscle cell	Non-neuron	homo_sapiens	subclass
-erythroid lineage cell	HBA1, HBB	Erythroid	Non-neuron	homo_sapiens	subclass
-macrophage	F13A1, COLEC12	Macrophage	Immune	homo_sapiens	subclass
+erythroid lineage cell	HBA1	Erythroid	Non-neuron	homo_sapiens	subclass
+macrophage	F13A1	Macrophage	Immune	homo_sapiens	subclass
 myeloid cell	LSP1, LYZ	Myeloid	Immune	homo_sapiens	subclass
 B cell	MS4A1	B cell	Immune	homo_sapiens	subclass
-T cell	SKAP1, CD247	T cell	Immune	homo_sapiens	subclass
+T cell	SKAP1	T cell	Immune	homo_sapiens	subclass
 PAX6 GABAergic cortical interneuron	PAX6	PAX6	GABAergic	homo_sapiens	subclass
-L2/3-6 intratelencephalic projecting glutamatergic neuron	CUX2, LHX2, RORB	L2/3-6 IT	Glutamatergic	homo_sapiens	subclassmerged
-L5 extratelencephalic projecting glutamatergic cortical neuron	FEZF2, POU3F1, BCL6, ETV1, BCL11B	L5 ET	Glutamatergic	homo_sapiens	subclassmerged
-L6b glutamatergic cortical neuron	CPLX3, CCN2, NXPH4	L6b	Glutamatergic	homo_sapiens	subclassmerged
+L2/3-6 intratelencephalic projecting glutamatergic neuron	CUX2	L2/3-6 IT	Glutamatergic	homo_sapiens	subclassmerged
+L5 extratelencephalic projecting glutamatergic cortical neuron	FEZF2	L5 ET	Glutamatergic	homo_sapiens	subclassmerged
+L6b glutamatergic cortical neuron	CCN2	L6b	Glutamatergic	homo_sapiens	subclassmerged
 VIP GABAergic interneuron	VIP	VIP	GABAergic	homo_sapiens	subclassmerged
-astrocyte	GFAP, AQP4	Astrocyte	Non-neuron	homo_sapiens	subclassmerged
-brain vascular cell	CLDN5, PDGFRB	Vascular	Non-neuron	homo_sapiens	subclassmerged
-chandelier pvalb GABAergic cortical interneuron	PVALB, VIPR2, UNC5B	Chandelier	GABAergic	homo_sapiens	subclassmerged
+astrocyte	AQP4	Astrocyte	Non-neuron	homo_sapiens	subclassmerged
+brain vascular cell	PDGFRB	Vascular	Non-neuron	homo_sapiens	subclassmerged
+chandelier pvalb GABAergic cortical interneuron	PVALB, UNC5B	Chandelier	GABAergic	homo_sapiens	subclassmerged
 lamp5 GABAergic cortical interneuron	LAMP5	LAMP5	GABAergic	homo_sapiens	subclassmerged
-leukocyte	SKAP1, ITK, CD163	Leukocyte	Immune	homo_sapiens	subclassmerged
-microglial cell	TMEM119, P2RY12	Microglia	Non-neuron	homo_sapiens	subclassmerged
-L5/6 near-projecting glutamatergic neuron	FOXP2, TLE4, SLC17A8	L5/6 NP	Glutamatergic	homo_sapiens	subclassmerged
+leukocyte	SKAP1, CD163	Leukocyte	Immune	homo_sapiens	subclassmerged
+microglial cell	P2RY12	Microglia	Non-neuron	homo_sapiens	subclassmerged
+L5/6 near-projecting glutamatergic neuron	FOXP2	L5/6 NP	Glutamatergic	homo_sapiens	subclassmerged
 oligodendrocyte	MOG	Oligodendrocyte	Non-neuron	homo_sapiens	subclassmerged
 oligodendrocyte precursor cell	PDGFRA	OPC	Non-neuron	homo_sapiens	subclassmerged
 pvalb GABAergic cortical interneuron	PVALB	PVALB	GABAergic	homo_sapiens	subclassmerged
 sncg GABAergic cortical interneuron	SNCG	SNCG	GABAergic	homo_sapiens	subclassmerged
 sst GABAergic cortical interneuron	SST	SST	GABAergic	homo_sapiens	subclassmerged
-L6 corticothalamic-projecting glutamatergic cortical neuron	FOXP2, TLE4, SEMA3E	L6 CT	Glutamatergic	homo_sapiens	subclassmerged
+L6 corticothalamic-projecting glutamatergic cortical neuron	SEMA3E	L6 CT	Glutamatergic	homo_sapiens	subclassmerged
 PAX6 GABAergic cortical interneuron	PAX6	PAX6	GABAergic	homo_sapiens	subclassmerged
-GABAergic interneuron	Gad1, Gad2	GABAergic	GABAergic	mus_musculus	family
-glutamatergic neuron	Slc17a7, Slc17a6	Glutamatergic	Glutamatergic	mus_musculus	family
-astrocyte	Gfap, Aqp4	Astrocyte	Non-neuron	mus_musculus	family
-oligodendrocyte	Mbp, Mog, Plp1	Oligodendrocyte	Non-neuron	mus_musculus	family
-oligodendrocyte precursor cell	Pdgfra, Cspg4	OPC	Non-neuron	mus_musculus	family
-central nervous system macrophage	Ptprc, Mrc1, Tmem119, P2ry12	CNS macrophage	Non-neuron	mus_musculus	family
-brain vascular cell	Cldn5, Flt1, Pdgfrb	Vascular	Non-neuron	mus_musculus	family
-neural progenitor cell	Dcx, Dlx2, Eomes, Neurod1	Neural progenitor cell	Neuroglioblast	mus_musculus	family
-GABAergic interneuron	GAD1, GAD2	GABAergic	GABAergic	homo_sapiens	family
-glutamatergic neuron	SLC17A7, SLC17A6	Glutamatergic	Glutamatergic	homo_sapiens	family
-astrocyte	GFAP, AQP4	Astrocyte	Non-neuron	homo_sapiens	family
-oligodendrocyte	MBP, MOG, PLP1	Oligodendrocyte	Non-neuron	homo_sapiens	family
-oligodendrocyte precursor cell	PDGFRA, CSPG4	OPC	Non-neuron	homo_sapiens	family
-microglial cell	PTPRC, CX3CR1, TMEM119, P2RY12	Microglia	Non-neuron	homo_sapiens	family
-brain vascular cell	CLDN5, FLT1, PDGFRB	Vascular	Non-neuron	homo_sapiens	family
+GABAergic interneuron	Gad2	GABAergic	GABAergic	mus_musculus	family
+glutamatergic neuron	Slc17a7	Glutamatergic	Glutamatergic	mus_musculus	family
+astrocyte	Aqp4	Astrocyte	Non-neuron	mus_musculus	family
+oligodendrocyte	Mog, Plp1	Oligodendrocyte	Non-neuron	mus_musculus	family
+oligodendrocyte precursor cell	Pdgfra	OPC	Non-neuron	mus_musculus	family
+central nervous system macrophage	P2ry12	CNS macrophage	Non-neuron	mus_musculus	family
+brain vascular cell	Pdgfrb	Vascular	Non-neuron	mus_musculus	family
+neural progenitor cell	Dcx	Neural progenitor cell	Neuroglioblast	mus_musculus	family
+GABAergic interneuron	GAD1	GABAergic	GABAergic	homo_sapiens	family
+glutamatergic neuron	SLC17A7	Glutamatergic	Glutamatergic	homo_sapiens	family
+astrocyte	AQP4	Astrocyte	Non-neuron	homo_sapiens	family
+oligodendrocyte	MOG, PLP1	Oligodendrocyte	Non-neuron	homo_sapiens	family
+oligodendrocyte precursor cell	PDGFRA	OPC	Non-neuron	homo_sapiens	family
+microglial cell	PTPRC	Microglia	Non-neuron	homo_sapiens	family
+brain vascular cell	PDGFRB	Vascular	Non-neuron	homo_sapiens	family
 leukocyte	PTPRC	Leukocyte	Immune	homo_sapiens	family
 VIP GABAergic interneuron	Vip	VIP	GABAergic	mus_musculus	class
 pvalb GABAergic cortical interneuron	Pvalb	PVALB	GABAergic	mus_musculus	class
@@ -90,28 +90,28 @@ sst GABAergic cortical interneuron	Sst	SST	GABAergic	mus_musculus	class
 lamp5 GABAergic cortical interneuron	Lamp5	LAMP5	GABAergic	mus_musculus	class
 sncg GABAergic cortical interneuron	Sncg	SNCG	GABAergic	mus_musculus	class
 L2/3-6 intratelencephalic projecting glutamatergic neuron	Cux2	L2/3-6 IT	Glutamatergic	mus_musculus	class
-deep layer non-IT	Fezf2, Tle4	deep layer non-IT	Glutamatergic	mus_musculus	class
+deep layer non-IT	Fezf2	deep layer non-IT	Glutamatergic	mus_musculus	class
 hippocampal neuron	Prox1	Hippocampal neuron	Glutamatergic	mus_musculus	class
 Cajal-Retzius cell	Reln	Cajal-Retzius cell	Glutamatergic	mus_musculus	class
-astrocyte	Gfap, Aqp4	Astrocyte	Non-neuron	mus_musculus	class
-brain vascular cell	Cldn5, Pdgfrb	Vascular	Non-neuron	mus_musculus	class
-central nervous system macrophage	Mrc1, Pf4	Macrophage	Non-neuron	mus_musculus	class
-microglial cell	Tmem119, P2ry12	Microglia	Non-neuron	mus_musculus	class
-oligodendrocyte	Mog, Mbp	Oligodendrocyte	Non-neuron	mus_musculus	class
+astrocyte	Aqp4	Astrocyte	Non-neuron	mus_musculus	class
+brain vascular cell	Pdgfrb	Vascular	Non-neuron	mus_musculus	class
+central nervous system macrophage	Mrc1	Macrophage	Non-neuron	mus_musculus	class
+microglial cell	P2ry12	Microglia	Non-neuron	mus_musculus	class
+oligodendrocyte	Mog	Oligodendrocyte	Non-neuron	mus_musculus	class
 oligodendrocyte precursor cell	Pdgfra	OPC	Non-neuron	mus_musculus	class
-neural progenitor cell	Dcx, Dlx2, Eomes, Neurod1	Neural progenitor cell	Neuroglioblast	mus_musculus	class
+neural progenitor cell	Dcx	Neural progenitor cell	Neuroglioblast	mus_musculus	class
 VIP GABAergic interneuron	VIP	VIP	GABAergic	homo_sapiens	class
 pvalb GABAergic cortical interneuron	PVALB	PVALB	GABAergic	homo_sapiens	class
-chandelier pvalb GABAergic cortical interneuron	PVALB, VIPR2	Chandelier	GABAergic	homo_sapiens	class
+chandelier pvalb GABAergic cortical interneuron	PVALB	Chandelier	GABAergic	homo_sapiens	class
 sst GABAergic cortical interneuron	SST	SST	GABAergic	homo_sapiens	class
 lamp5 GABAergic cortical interneuron	LAMP5	LAMP5	GABAergic	homo_sapiens	class
 sncg GABAergic cortical interneuron	SNCG	SNCG	GABAergic	homo_sapiens	class
 PAX6 GABAergic cortical interneuron	PAX6	PAX6	GABAergic	homo_sapiens	class
 L2/3-6 intratelencephalic projecting glutamatergic neuron	CUX2	L2/3-6 IT	Glutamatergic	homo_sapiens	class
-deep layer non-IT	FEZF2, TLE4	Deep non-IT	Glutamatergic	homo_sapiens	class
-astrocyte	GFAP, AQP4	Astrocyte	Non-neuron	homo_sapiens	class
-brain vascular cell	CLDN5, PDGFRB	Vascular	Non-neuron	homo_sapiens	class
-microglial cell	TMEM119, P2RY12	Microglia	Non-neuron	homo_sapiens	class
-oligodendrocyte	MOG, MBP	Oligodendrocyte	Non-neuron	homo_sapiens	class
+deep layer non-IT	FEZF2	Deep non-IT	Glutamatergic	homo_sapiens	class
+astrocyte	AQP4	Astrocyte	Non-neuron	homo_sapiens	class
+brain vascular cell	PDGFRB	Vascular	Non-neuron	homo_sapiens	class
+microglial cell	P2RY12	Microglia	Non-neuron	homo_sapiens	class
+oligodendrocyte	MOG	Oligodendrocyte	Non-neuron	homo_sapiens	class
 oligodendrocyte precursor cell	PDGFRA	OPC	Non-neuron	homo_sapiens	class
 leukocyte	PTPRC	Leukocyte	Immune	homo_sapiens	class
