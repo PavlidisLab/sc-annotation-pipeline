@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
+- `SETUP_SCVI` retries up to twice. On a fresh checkout the scVI model is downloaded into `.cache/scvi_model` (`storeDir`), and a quick download (mouse) could fail with "Missing output file(s)" although the job exited 0, because the head node did not yet see the stored file.
 - Mouse `Prog/IP` now maps to neural progenitor cell (CL:0011020) instead of neural stem cell (CL:0000047) at subclass, class and family (`assets/rename_cells_mus_musculus.tsv`); the marker rows in `assets/cell_type_markers.tsv` follow
 - Human L6 CT now maps to L6 corticothalamic-projecting glutamatergic cortical neuron (CL:4023042) instead of corticothalamic-projecting glutamatergic cortical neuron (CL:4023013) at subclass (`assets/rename_cells_homo_sapiens.tsv`; class and family unchanged). Mouse keeps CL:4023013
 - Human near-projecting glutamatergic cortical neuron (CL:4023012) now maps to L5/6 near-projecting glutamatergic neuron (CL:4030067) at subclass (`assets/rename_cells_homo_sapiens.tsv`; class and family unchanged). The human subclass marker row uses the new name. Mouse keeps CL:4023012
