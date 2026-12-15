@@ -5,10 +5,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-### `Changed`
-
-- QC heatmap markers trimmed in `assets/cell_type_markers.tsv`: 66 of 116 rows now keep the best one or two of their existing genes, ranked by sensitivity and specificity on the 2024-07-01 `AGGREGATED` references (226 genes in total, now 122). No genes were added. The markers feed only the QC heatmaps and do not affect classification. Mouse corticothalamic neurons now pass with Foxp2 alone, so that row left `KNOWN_WEAK` in `tests/test_marker_performance.py`. The proposal, per-row numbers and script are in `/space/grp/rschwartz/rschwartz/marker-trim-proposal/`
-
 ## v2.3.0 - 2026-12-15
 
 ### `Added`
@@ -16,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New human level `subclassmerged`: the subclass label, except that the vascular subclasses (endothelial cell, pericyte, vascular leptomeningeal cell, smooth muscle cell, erythroid lineage cell) take their class term, brain vascular cell (CL:4023072), and B cell, T cell, macrophage and myeloid cell take their class term, leukocyte (CL:0000738). Microglia and the deep-layer subclasses keep their own labels, as does every other subclass. This replaces `subclassvasc` (added in #62, reverted in #63), which merged only the vascular subclasses. `scvi_classify.py` and `seurat_classify.py` write `<query>_subclassmerged_cell_type.tsv` when given `--subclassmerged`, which `CLASSIFY_SCVI` and `CLASSIFY_SEURAT` pass for `homo_sapiens` only. The mapping is `classify_utils.subclassmerged_map`, driven by two small dicts (`SUBCLASSMERGED_CLASSES` keyed by class term, `SUBCLASSMERGED_SUBCLASSES` keyed by subclass term) over `assets/rename_cells_homo_sapiens.tsv`; the rename map is unchanged. Test: `tests/test_subclassmerged.py`
 - QC and MultiQC report the new level (`process_QC.py` adds any extra `*_cell_type` level found in the classifier output; new MultiQC sections)
 - `assets/cell_type_markers.tsv` has `subclassmerged` rows for all 18 human subclassmerged labels, so the level's MultiQC marker heatmap is not empty. Each copies the genes of the matching subclass row; brain vascular cell and PAX6 GABAergic cortical interneuron copy their class rows, and leukocyte uses PTPRC (the leukocyte class marker) as a placeholder
-- Audit: `tests/test_marker_performance.py` measures the sensitivity and specificity of every marker row on the pipeline reference (needs the reference copies in `MARKER_REF_DIR`; skipped without them). It is an audit to rerun when the markers or the references change, not a release check. Rows below 0.5 sensitivity or 0.7 specificity (11 rows on the 2024-07-01 `AGGREGATED` references built with `params.hs.json` and `params.mm.json`) are listed in `KNOWN_WEAK` and marked strict xfail; the test docstring says how to rebuild the references and refresh the list
+- Audit: `tests/test_marker_performance.py` measures the sensitivity and specificity of every marker row on the pipeline reference (needs the reference copies in `MARKER_REF_DIR`; skipped without them). It is an audit to rerun when the markers or the references change, not a release check. Rows below 0.5 sensitivity or 0.7 specificity (10 rows on the 2024-07-01 `AGGREGATED` references built with `params.hs.json` and `params.mm.json`) are listed in `KNOWN_WEAK` and marked strict xfail; the test docstring says how to rebuild the references and refresh the list
 
 ### `Changed`
 
@@ -40,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Mouse neural progenitor cell: Dcx, Dlx2, Eomes, Neurod1 at all three levels (were Hes5, Nes, Sox2)
   - Mouse hippocampus, chosen by specificity in the mouse reference: CA1-ProS Fibcd1, Wfs1 (were Satb2, Glipr, Dlk1, Dcn), CA3 Bok, Nectin3 (were Bok, Fxydz), DG C1ql2, Dsp (was Prox1)
   - L6b: CTGF/Ctgf renamed to its current symbol CCN2/Ccn2
+- QC heatmap markers trimmed in `assets/cell_type_markers.tsv`: 66 of 116 rows now keep the best one or two of their existing genes, ranked by sensitivity and specificity on the 2024-07-01 `AGGREGATED` references (226 genes in total, now 122). No genes were added. The markers feed only the QC heatmaps and do not affect classification. Mouse corticothalamic neurons now pass with Foxp2 alone, so that row left `KNOWN_WEAK` in `tests/test_marker_performance.py`. The proposal, per-row numbers and script are in `/space/grp/rschwartz/rschwartz/marker-trim-proposal/`
 
 ### `Fixed`
 
