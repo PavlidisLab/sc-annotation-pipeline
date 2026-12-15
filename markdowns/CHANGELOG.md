@@ -5,14 +5,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-## v2.3.0 - 2026-12-13
+## v2.3.0 - 2026-12-15
 
 ### `Added`
 
 - New human level `subclassmerged`: the subclass label, except that the vascular subclasses (endothelial cell, pericyte, vascular leptomeningeal cell, smooth muscle cell, erythroid lineage cell) take their class term, brain vascular cell (CL:4023072), and B cell, T cell, macrophage and myeloid cell take their class term, leukocyte (CL:0000738). Microglia and the deep-layer subclasses keep their own labels, as does every other subclass. This replaces `subclassvasc` (added in #62, reverted in #63), which merged only the vascular subclasses. `scvi_classify.py` and `seurat_classify.py` write `<query>_subclassmerged_cell_type.tsv` when given `--subclassmerged`, which `CLASSIFY_SCVI` and `CLASSIFY_SEURAT` pass for `homo_sapiens` only. The mapping is `classify_utils.subclassmerged_map`, driven by two small dicts (`SUBCLASSMERGED_CLASSES` keyed by class term, `SUBCLASSMERGED_SUBCLASSES` keyed by subclass term) over `assets/rename_cells_homo_sapiens.tsv`; the rename map is unchanged. Test: `tests/test_subclassmerged.py`
 - QC and MultiQC report the new level (`process_QC.py` adds any extra `*_cell_type` level found in the classifier output; new MultiQC sections)
 - `assets/cell_type_markers.tsv` has `subclassmerged` rows for all 18 human subclassmerged labels, so the level's MultiQC marker heatmap is not empty. Each copies the genes of the matching subclass row; brain vascular cell and PAX6 GABAergic cortical interneuron copy their class rows, and leukocyte uses PTPRC (the leukocyte class marker) as a placeholder
-- Test: `tests/test_marker_performance.py` measures the sensitivity and specificity of every marker row on the pipeline reference (needs the reference copies in `MARKER_REF_DIR`; skipped without them). Rows below 0.5 sensitivity or 0.7 specificity are listed as known weak
+- Test: `tests/test_marker_performance.py` measures the sensitivity and specificity of every marker row on the pipeline reference (needs the reference copies in `MARKER_REF_DIR`; skipped without them). Rows below 0.5 sensitivity or 0.7 specificity (11 rows on the 2024-07-01 `AGGREGATED` references built with `params.hs.json` and `params.mm.json`) are listed in `KNOWN_WEAK` and marked strict xfail; the test docstring says how to rebuild the references and refresh the list
 
 ### `Changed`
 
@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `LOAD_CTA` stub reports the CTA name and whether it would be preferred
 - Uploading a new preferred CTA without `-keepCtf` makes Gemma re-create the cell type factor and delete DEAs on the old one (seen on the 2026-12-02 Velmeshev-2019.2 canary); rebuild DEAs after upload
 - Pinned all containers to digests instead of `:latest`: `raschwaa/scanpyenv-minimal@sha256:9ae49fec…3c9b53`, `raschwaa/census-minimal@sha256:3417b659…085e03` and `raschwaa/r4.3-seurat@sha256:127b9a7b…1332d` (the images v2.2.0 was tested with)
+- Scrublet now always runs per sample (`qc_utils.qc_preprocess`). Before, one sample with fewer than 30 cells made it score the whole cohort with one model; now samples below `min_cells_scrublet` (default 30) are skipped and logged, with `predicted_doublet` False and `doublet_score` NaN for their cells (#60). Test: `tests/test_scrublet_per_sample.py`
+- Hardcoded server paths replaced with parameters and script-relative defaults (#67): the module `conda` directives read the new `conda_envs` parameter (also in `nextflow_schema.json`), the R scripts read `CONDA_ENVS`, the Python asset defaults point at this repository's `assets/`, and the `test_*_local` profiles take `gemma_data_dir`. Defaults resolve to the same locations as before
 - `assets/cell_type_markers.tsv` marker genes (QC heatmaps only; no effect on classification):
   - Human B cell: MS4A1 (was EBF1, IGKC)
   - Human subclassmerged leukocyte: SKAP1, ITK, CD163 (was the PTPRC placeholder; checked on PsychENCODE MultiomeBrain)
