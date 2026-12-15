@@ -47,6 +47,19 @@ def ctaProtocolDescription(p) {
     return text.replaceAll(/[\r\n]+/, " ")
 }
 
+// Preferred CTA level: an explicit params.preferredCtaLevel wins; otherwise subclassmerged for human
+// (written for homo_sapiens only) and family for mouse. Resolved here because a default in
+// nextflow.config cannot see an organism set by -params-file or the CLI.
+def preferredCtaLevel(p) {
+    if (p.preferredCtaLevel) {
+        if (p.preferredCtaLevel == 'subclassmerged' && p.organism != 'homo_sapiens') {
+            log.warn "preferredCtaLevel subclassmerged is written for homo_sapiens only; no ${p.organism} CTA will be preferred"
+        }
+        return p.preferredCtaLevel
+    }
+    return p.organism == 'homo_sapiens' ? 'subclassmerged' : 'family'
+}
+
 workflow SCANNOTATE {
 
     take:
@@ -152,6 +165,8 @@ workflow SCANNOTATE {
         cta_protocol_description = ctaProtocolDescription(params)
         log.info "CTA protocol: ${cta_protocol}"
         log.info "CTA protocol description: ${cta_protocol_description}"
+        preferred_cta_level = preferredCtaLevel(params)
+        log.info "Preferred CTA level: ${preferred_cta_level}"
         GEMMA_UPLOAD(
             ch_celltypes,
             ch_clc,
@@ -161,7 +176,7 @@ workflow SCANNOTATE {
             params.version,
             cta_protocol,
             cta_protocol_description,
-            params.preferredCtaLevel,
+            preferred_cta_level,
             params.nmads,
             params.upload_cta ?: false,
             params.upload_clc ?: false,
