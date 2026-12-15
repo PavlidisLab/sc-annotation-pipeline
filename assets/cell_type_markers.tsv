@@ -72,13 +72,13 @@ chandelier pvalb GABAergic cortical interneuron	PVALB, VIPR2, UNC5B	Chandelier	G
 lamp5 GABAergic cortical interneuron	LAMP5	LAMP5	GABAergic	homo_sapiens	subclassmerged
 leukocyte	PTPRC	Leukocyte	Immune	homo_sapiens	subclassmerged
 microglial cell	TMEM119, P2RY12	Microglia	Non-neuron	homo_sapiens	subclassmerged
-near-projecting glutamatergic cortical neuron	FOXP2, TLE4, SLC17A8	L5/6 NP	Glutamatergic	homo_sapiens	subclassmerged
+L5/6 near-projecting glutamatergic neuron	FOXP2, TLE4, SLC17A8	L5/6 NP	Glutamatergic	homo_sapiens	subclassmerged
 oligodendrocyte	MOG	Oligodendrocyte	Non-neuron	homo_sapiens	subclassmerged
 oligodendrocyte precursor cell	PDGFRA	OPC	Non-neuron	homo_sapiens	subclassmerged
 pvalb GABAergic cortical interneuron	PVALB	PVALB	GABAergic	homo_sapiens	subclassmerged
 sncg GABAergic cortical interneuron	SNCG	SNCG	GABAergic	homo_sapiens	subclassmerged
 sst GABAergic cortical interneuron	SST	SST	GABAergic	homo_sapiens	subclassmerged
-corticothalamic-projecting glutamatergic cortical neuron	FOXP2, TLE4, SEMA3E	L6 CT	Glutamatergic	homo_sapiens	subclassmerged
+L6 corticothalamic-projecting glutamatergic cortical neuron	FOXP2, TLE4, SEMA3E	L6 CT	Glutamatergic	homo_sapiens	subclassmerged
 PAX6 GABAergic cortical interneuron	PAX6	PAX6	GABAergic	homo_sapiens	subclassmerged
 GABAergic interneuron	Gad1, Gad2	GABAergic	GABAergic	mus_musculus	family
 glutamatergic neuron	Slc17a7, Slc17a6	Glutamatergic	Glutamatergic	mus_musculus	family
