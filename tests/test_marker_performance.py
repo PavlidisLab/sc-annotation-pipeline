@@ -6,7 +6,7 @@ For each marker row (organism, level, cell type):
   specificity = mean over the row's genes of the fraction of all other cells at that level not detecting the gene
 
 References live in MARKER_REF_DIR (default /space/grp/rschwartz/rschwartz/marker-test-refs/<organism>.h5ad,
-copies of the whole_cortex reference built by the test_human_local and test_mouse_local profiles).
+copies of the AGGREGATED reference built by the human and mouse runs).
 Types with fewer than MIN_CELLS cells in the reference are skipped. Rows listed in KNOWN_WEAK are expected to
 fail and are marked strict xfail, so fixing a row (or breaking a good one) shows up.
 
