@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
+- `ref_collections` brought in line with `params.hs.json` and `params.mm.json`: the human local, per-sample and upload-off test profiles now include Ma et al. (primate DLPFC), and the defaults in `get_census_adata.py` (mouse), `census_utils.get_census` and `seurat_functions.R` (human) match the params files
+- The temporary reference file written by `get_census_adata.py` is now named `AGGREGATED` (was the old default of `--ref_name`), so it is `refs/AGGREGATED.h5ad`
 - `SETUP_SCVI` retries up to twice. On a fresh checkout the scVI model is downloaded into `.cache/scvi_model` (`storeDir`), and a quick download (mouse) could fail with "Missing output file(s)" although the job exited 0, because the head node did not yet see the stored file.
 - Mouse `Prog/IP` now maps to neural progenitor cell (CL:0011020) instead of neural stem cell (CL:0000047) at subclass, class and family (`assets/rename_cells_mus_musculus.tsv`); the marker rows in `assets/cell_type_markers.tsv` follow
 - Human L6 CT now maps to L6 corticothalamic-projecting glutamatergic cortical neuron (CL:4023042) instead of corticothalamic-projecting glutamatergic cortical neuron (CL:4023013) at subclass (`assets/rename_cells_homo_sapiens.tsv`; class and family unchanged). Mouse keeps CL:4023013
