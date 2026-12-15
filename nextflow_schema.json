@@ -212,6 +212,13 @@
                     "description": "Gene ID mapping file (NCBI to Ensembl/HGNC).",
                     "fa_icon": "fas fa-dna"
                 },
+                "conda_envs": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "description": "Directory holding the scanpyenv and r4.3 conda environments used by the conda profile.",
+                    "default": "/home/rschwartz/anaconda3/envs",
+                    "fa_icon": "fas fa-folder-open"
+                },
                 "markers_file": {
                     "type": "string",
                     "format": "file-path",

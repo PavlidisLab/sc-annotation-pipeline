@@ -3,7 +3,7 @@ process PROCESS_QUERY_SAMPLE {
     label 'process_high'
     errorStrategy { task.exitStatus == 42 ? 'ignore' : 'terminate' }
 
-    conda "/home/rschwartz/anaconda3/envs/scanpyenv"
+    conda "${params.conda_envs}/scanpyenv"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
         'docker://docker.io/raschwaa/scanpyenv-minimal@sha256:9ae49fec8b61b41ce74d3f5f4ce9d528f7bcbc7677db9cf34496a465523c9b53' :
         'docker.io/raschwaa/scanpyenv-minimal@sha256:9ae49fec8b61b41ce74d3f5f4ce9d528f7bcbc7677db9cf34496a465523c9b53' }"
