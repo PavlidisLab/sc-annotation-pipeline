@@ -163,7 +163,9 @@ def get_cellxgene_obs(census, organism, organ="brain", primary_data=True, diseas
 
 
 def get_census(census_version="2024-07-01", organism="homo_sapiens", subsample=5, assay=None, tissue=None, organ="brain",
-               ref_collections=["Transcriptomic cytoarchitecture reveals principles of human neocortex organization"],
+               ref_collections=["Transcriptomic cytoarchitecture reveals principles of human neocortex organization",
+                                "SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas",
+                                "Molecular and cellular evolution of the primate dorsolateral prefrontal cortex"],
                original_celltypes=None,
                rename_file=os.path.join(ASSETS_DIR, "rename_cells_homo_sapiens.tsv"), seed=42):
 

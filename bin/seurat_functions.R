@@ -891,7 +891,8 @@ split_and_extract_data <- function(data, split_column, subsample=500, organism, 
 # Call the function with your parameters
 get_census <- function(organism="homo_sapiens", census_version="2024-07-01", subsample=500, split_column="dataset_id", dims=20, relabel_path,
                                       ref_collections=c("Transcriptomic cytoarchitecture reveals principles of human neocortex organization",
-                                                                                   "SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas")) {
+                                                                                   "SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas",
+                                                                                   "Molecular and cellular evolution of the primate dorsolateral prefrontal cortex")) {
       census <- open_soma(census_version)
       # Open obs SOMADataFrame
       dataset_info <- census$get("census_info")$get("datasets")$read()$concat() %>% as.data.frame()
