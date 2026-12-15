@@ -83,7 +83,7 @@ oligodendrocyte	MBP, MOG, PLP1	Oligodendrocyte	Non-neuron	homo_sapiens	family
 oligodendrocyte precursor cell	PDGFRA, CSPG4	OPC	Non-neuron	homo_sapiens	family
 microglial cell	PTPRC, CX3CR1, TMEM119, P2RY12	Microglia	Non-neuron	homo_sapiens	family
 brain vascular cell	CLDN5, FLT1, PDGFRB	Vascular	Non-neuron	homo_sapiens	family
-immune	PTPRC	Immune	Immune	homo_sapiens	family
+leukocyte	PTPRC	Leukocyte	Immune	homo_sapiens	family
 VIP GABAergic interneuron	Vip	VIP	GABAergic	mus_musculus	class
 pvalb GABAergic cortical interneuron	Pvalb	PVALB	GABAergic	mus_musculus	class
 sst GABAergic cortical interneuron	Sst	SST	GABAergic	mus_musculus	class
@@ -114,4 +114,4 @@ brain vascular cell	CLDN5, PDGFRB	Vascular	Non-neuron	homo_sapiens	class
 microglial cell	TMEM119, P2RY12	Microglia	Non-neuron	homo_sapiens	class
 oligodendrocyte	MOG, MBP	Oligodendrocyte	Non-neuron	homo_sapiens	class
 oligodendrocyte precursor cell	PDGFRA	OPC	Non-neuron	homo_sapiens	class
-immune	PTPRC	Immune	Immune	homo_sapiens	class
+leukocyte	PTPRC	Leukocyte	Immune	homo_sapiens	class

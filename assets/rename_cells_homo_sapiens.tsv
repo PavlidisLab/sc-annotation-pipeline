@@ -26,9 +26,9 @@ L2/3 intratelencephalic projecting glutamatergic neuron	L2/3-6 intratelencephali
 L5/6 near-projecting glutamatergic neuron of the primary motor cortex	L5/6 near-projecting glutamatergic neuron	CL:4030067	deep layer non-IT		glutamatergic neuron	CL:0000679
 L6 intratelencephalic projecting glutamatergic neuron of the primary motor cortex	L2/3-6 intratelencephalic projecting glutamatergic neuron	CL:4023040	L2/3-6 intratelencephalic projecting glutamatergic neuron	CL:4023040	glutamatergic neuron	CL:0000679
 inhibitory interneuron	sncg GABAergic cortical interneuron	CL:4023015	sncg GABAergic cortical interneuron	CL:4023015	GABAergic interneuron	CL:0011005
-macrophage	macrophage	CL:0000235	immune		immune
-myeloid cell	myeloid cell	CL:0000763	immune		immune
+macrophage	macrophage	CL:0000235	leukocyte	CL:0000738	leukocyte	CL:0000738
+myeloid cell	myeloid cell	CL:0000763	leukocyte	CL:0000738	leukocyte	CL:0000738
 smooth muscle cell	smooth muscle cell	CL:0000192	brain vascular cell	CL:4023072	brain vascular cell	CL:4023072
-B cell	B cell	CL:0000236	immune		immune
+B cell	B cell	CL:0000236	leukocyte	CL:0000738	leukocyte	CL:0000738
 erythroid lineage cell	erythroid lineage cell	CL:0000764	brain vascular cell	CL:4023072	brain vascular cell	CL:4023072
-T cell	T cell	CL:0000084	immune		immune
+T cell	T cell	CL:0000084	leukocyte	CL:0000738	leukocyte	CL:0000738
