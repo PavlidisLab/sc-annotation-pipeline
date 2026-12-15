@@ -16,8 +16,8 @@ from classify_utils import SUBCLASSMERGED_KEY, add_subclassmerged, subclassmerge
 HS = pd.read_csv(os.path.join(ROOT, "assets", "rename_cells_homo_sapiens.tsv"), sep="\t")
 VASC = {"vascular leptomeningeal cell", "endothelial cell", "pericyte", "smooth muscle cell", "erythroid lineage cell"}
 IMMUNE = {"B cell", "T cell", "macrophage", "myeloid cell"}
-DEEP = {"corticothalamic-projecting glutamatergic cortical neuron", "L5 extratelencephalic projecting glutamatergic cortical neuron",
-        "L6b glutamatergic cortical neuron", "near-projecting glutamatergic cortical neuron"}
+DEEP = {"L6 corticothalamic-projecting glutamatergic cortical neuron", "L5 extratelencephalic projecting glutamatergic cortical neuron",
+        "L6b glutamatergic cortical neuron", "L5/6 near-projecting glutamatergic neuron"}
 
 
 def test_map_human():
