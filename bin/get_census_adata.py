@@ -17,10 +17,7 @@ def parse_arguments():
     parser.add_argument('--census_version', type=str, default='2024-07-01', help='Census version (e.g., 2024-07-01)')
     parser.add_argument('--ref_collections', type=str, nargs = '+', default = [
         "A taxonomy of transcriptomic cell types across the isocortex and hippocampal formation",
-        "An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types",
-        "Adult mouse cortical cell taxonomy revealed by single cell transcriptomics",
-        "Tabula Muris Senis",
-        "Single-cell transcriptomics characterization of oligodendrocytes and microglia in white matter aging"
+        "An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types"
     ]) 
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--organ', type=str, default="brain")
