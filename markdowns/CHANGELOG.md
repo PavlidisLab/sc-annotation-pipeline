@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
+- Mouse `Prog/IP` now maps to neural progenitor cell (CL:0011020) instead of neural stem cell (CL:0000047) at subclass, class and family (`assets/rename_cells_mus_musculus.tsv`); the marker rows in `assets/cell_type_markers.tsv` follow
 - Pinned all containers to digests instead of `:latest`: `raschwaa/scanpyenv-minimal@sha256:9ae49fec…3c9b53`, `raschwaa/census-minimal@sha256:3417b659…085e03` and `raschwaa/r4.3-seurat@sha256:127b9a7b…1332d` (the images v2.2.0 was tested with)
 
 ## v2.2.0 - 2026-10-28

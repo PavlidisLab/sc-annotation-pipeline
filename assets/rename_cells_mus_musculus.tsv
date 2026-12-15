@@ -1,6 +1,6 @@
 author_cell_type	subclass_cell_type	subclass_cell_type_uri	class_cell_type	class_cell_type_uri	family_cell_type	family_cell_type_uri
 Macrophage	central nervous system macrophage	CL:0000878	central nervous system macrophage	CL:0000878	central nervous system macrophage	CL:0000878
-Prog/IP	neural stem cell	CL:0000047	neural stem cell	CL:0000047	neural stem cell	CL:0000047
+Prog/IP	neural progenitor cell	CL:0011020	neural progenitor cell	CL:0011020	neural progenitor cell	CL:0011020
 Vip	VIP GABAergic interneuron	CL:4023016	VIP GABAergic interneuron	CL:4023016	GABAergic interneuron	CL:0011005
 Pvalb	pvalb GABAergic cortical interneuron	CL:4023018	pvalb GABAergic cortical interneuron	CL:4023018	GABAergic interneuron	CL:0011005
 Sst	sst GABAergic cortical interneuron	CL:4023017	sst GABAergic cortical interneuron	CL:4023017	GABAergic interneuron	CL:0011005
