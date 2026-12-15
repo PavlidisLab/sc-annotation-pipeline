@@ -3,7 +3,13 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## v2.3.0 - 2026-12-13
+
+### `Added`
+
+- New human level `subclassmerged`: the subclass label, except that the vascular subclasses (endothelial cell, pericyte, vascular leptomeningeal cell, smooth muscle cell, erythroid lineage cell) take their class term, brain vascular cell (CL:4023072), and B cell, T cell, macrophage and myeloid cell take leukocyte (CL:0000738). Leukocyte is not their class term (their class, `immune`, has none), so it is named explicitly. Microglia and the deep-layer subclasses keep their own labels, as does every other subclass. This replaces `subclassvasc` (added in #62, reverted in #63), which merged only the vascular subclasses. `scvi_classify.py` and `seurat_classify.py` write `<query>_subclassmerged_cell_type.tsv` when given `--subclassmerged`, which `CLASSIFY_SCVI` and `CLASSIFY_SEURAT` pass for `homo_sapiens` only. The mapping is `classify_utils.subclassmerged_map`, driven by two small dicts (`SUBCLASSMERGED_CLASSES` keyed by class term, `SUBCLASSMERGED_SUBCLASSES` keyed by subclass term) over `assets/rename_cells_homo_sapiens.tsv`; the rename map is unchanged. Test: `tests/test_subclassmerged.py`
+- QC and MultiQC report the new level (`process_QC.py` adds any extra `*_cell_type` level found in the classifier output; new MultiQC sections)
+- `assets/cell_type_markers.tsv` has `subclassmerged` rows for all 18 human subclassmerged labels, so the level's MultiQC marker heatmap is not empty. Each copies the genes of the matching subclass row; brain vascular cell and PAX6 GABAergic cortical interneuron copy their class rows, and leukocyte uses PTPRC (the immune class marker) as a placeholder
 
 ### `Changed`
 
@@ -11,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Mouse `Prog/IP` now maps to neural progenitor cell (CL:0011020) instead of neural stem cell (CL:0000047) at subclass, class and family (`assets/rename_cells_mus_musculus.tsv`); the marker rows in `assets/cell_type_markers.tsv` follow
 - Human L6 CT now maps to L6 corticothalamic-projecting glutamatergic cortical neuron (CL:4023042) instead of corticothalamic-projecting glutamatergic cortical neuron (CL:4023013) at subclass (`assets/rename_cells_homo_sapiens.tsv`; class and family unchanged). Mouse keeps CL:4023013
 - Human near-projecting glutamatergic cortical neuron (CL:4023012) now maps to L5/6 near-projecting glutamatergic neuron (CL:4030067) at subclass (`assets/rename_cells_homo_sapiens.tsv`; class and family unchanged). The human subclass marker row uses the new name. Mouse keeps CL:4023012
+- `params.hs.json` and the human test profiles set `preferredCtaLevel` to `subclassmerged`, so it becomes the preferred CTA on human Gemma uploads. Mouse is unchanged (`family`). The `nextflow.config` default stays `class`
+- `nextflow_schema.json` accepts `subclassmerged` for `preferredCtaLevel`
+- The `LOAD_CTA` stub reports the CTA name and whether it would be preferred
+- Uploading a new preferred CTA without `-keepCtf` makes Gemma re-create the cell type factor and delete DEAs on the old one (seen on the 2026-12-02 Velmeshev-2019.2 canary); rebuild DEAs after upload
 - Pinned all containers to digests instead of `:latest`: `raschwaa/scanpyenv-minimal@sha256:9ae49fec…3c9b53`, `raschwaa/census-minimal@sha256:3417b659…085e03` and `raschwaa/r4.3-seurat@sha256:127b9a7b…1332d` (the images v2.2.0 was tested with)
 
 ## v2.2.0 - 2026-10-28
