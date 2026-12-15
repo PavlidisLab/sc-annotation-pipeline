@@ -194,6 +194,10 @@ SLURM execution is enabled by default and does not require a separate profile.
 
 Note: `singularity`/`apptainer` must be installed on every node SLURM dispatches jobs to, not just the login node, or jobs fail with `singularity: command not found`. Use `-profile conda` on such clusters, or `-process.executor local` to run containers on the login node directly.
 
+### Paths
+
+We moved machine-specific paths into parameters on the portable-paths branch; behavior was unchanged, because every default resolves to the Pavlidis lab server. `--conda_envs` (default `/home/rschwartz/anaconda3/envs`) sets the directory holding the `scanpyenv` and `r4.3` environments that the `conda` profile uses; the R scripts read the same directory from the `CONDA_ENVS` environment variable. The `test_*_local` profiles read their inputs under `--gemma_data_dir` (default `/space/grp/rschwartz/rschwartz/get_gemma_data.nf`), and `tests/test_mito_genes.py` reads `GEMMA_DATA_DIR`. Scripts in `bin/` default to files in this repository's `assets/`. `params.mm.json` still names the shared install under `/space/grp/Pipelines`.
+
 ### Resuming Pipelines
 
 ```bash
@@ -242,7 +246,7 @@ nextflow run main.nf -profile conda -work-dir /scratch/my_workdir ...
 | `--cutoff` | Min probability (rf, knn) or top Seurat prediction score (seurat) to assign a label | `0` |
 | `--seed` | Random seed | `42` |
 | `--process_samples` | Process samples individually | `false` |
-| `--preferredCtaLevel` | Preferred annotation level | `class` |
+| `--preferredCtaLevel` | Preferred annotation level (`subclass`, `subclassmerged`, `class`, `family`); `params.hs.json` uses `subclassmerged` (human only: subclass with vascular subclasses merged into brain vascular cell and B cell, T cell, macrophage and myeloid cell into leukocyte), `params.mm.json` uses `family`. Unset, the pipeline picks the organism default; an explicit value always wins | `subclassmerged` (human), `family` (mouse) |
 | `--seurat_normalization` | Seurat normalization (`SCT` or `LogNormalize`) | `SCT` |
 | `--seurat_dims` | PCA dimensions for anchors | `50` |
 | `--seurat_nfeatures` | Variable features | `2000` |

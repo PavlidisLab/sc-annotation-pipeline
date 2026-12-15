@@ -19,13 +19,17 @@ from upsetplot import UpSet, from_memberships
 
 
 # Function to parse command line arguments
+# Pipeline assets, relative to this script (bin/../assets)
+ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
+
+
 def parse_arguments():
     parser = argparse.ArgumentParser(description="Classify cells given 1 ref and 1 query")
     parser.add_argument('--organism', type=str, default='homo_sapiens', help='Organism name (e.g., homo_sapiens)')
     parser.add_argument('--query_path', type=str, required=True)
     parser.add_argument('--assigned_celltypes_paths', type=str, nargs="+", required=True)
-    parser.add_argument('--markers_file', type=str, default="/space/grp/rschwartz/rschwartz/sc-annotation-pipeline-rachel-dev/assets/cell_type_markers.tsv")
-    parser.add_argument('--gene_mapping', type=str, default="/space/grp/rschwartz/rschwartz/annotation-benchmark/assets/gemma_genes.tsv")
+    parser.add_argument('--markers_file', type=str, default=os.path.join(ASSETS_DIR, "cell_type_markers.tsv"))
+    parser.add_argument('--gene_mapping', type=str, default=os.path.join(ASSETS_DIR, "gemma_genes.tsv"))
     parser.add_argument('--nmads', type=str, default='{"mito":20,"umi":5,"genes":5,"counts":5}')
     parser.add_argument('--sample_meta', type=str, required=True)
     parser.add_argument('--cell_type_keys', type=str, nargs="+", default=["subclass_cell_type","class_cell_type","family_cell_type"], help='Column names in assigned celltypes to use for cell type')
@@ -335,6 +339,9 @@ def main():
 
     # load and combine assigned celltypes files by cell_id + sample_id columns
     assigned_celltypes = combine_celltype_files(assigned_celltypes_paths)
+    # a derived level written by the classifier (e.g. subclassmerged on human) is reported like the ref_keys levels
+    cell_type_keys = list(cell_type_keys) + [c for c in assigned_celltypes.columns
+                                             if c.endswith("_cell_type") and c not in cell_type_keys]
     sample_meta = pd.read_csv(sample_meta, sep=None, header=0)
     query = read_query(query_path, gene_mapping, new_meta=assigned_celltypes, sample_meta=sample_meta)
     query.obs.index = query.obs["index"]

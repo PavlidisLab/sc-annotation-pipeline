@@ -157,3 +157,49 @@ def aggregate_labels(query: pd.DataFrame, mapping_df: pd.DataFrame, ref_keys: li
             query[higher_level_key] = query[lower_key].map(mapping)
             query[higher_level_key] = query[higher_level_key].fillna(query[lower_key])
     return query
+
+
+# The subclassmerged level (human default CTA): the subclass label, except for the merges below.
+# Subclasses whose class term is a key here take that class label and term.
+SUBCLASSMERGED_CLASSES = {
+    "CL:4023072": ("brain vascular cell", "CL:4023072"),  # endothelial, pericyte, VLMC, smooth muscle, erythroid
+    "CL:0000738": ("leukocyte", "CL:0000738"),  # B cell, T cell, macrophage, myeloid cell
+}
+# Subclasses listed here (by term) take the given label and term regardless of class. Currently none: leukocyte
+# is the class term of the immune subclasses. Microglia (CL:0000129) are not merged.
+SUBCLASSMERGED_SUBCLASSES = {}
+SUBCLASSMERGED_KEY = "subclassmerged_cell_type"
+
+
+def subclassmerged_map(mapping_df: pd.DataFrame, subclass_key="subclass_cell_type", class_key="class_cell_type"):
+    """Map each subclass to its subclassmerged label and term.
+
+    A subclass whose term is in SUBCLASSMERGED_SUBCLASSES takes that label and term; one whose class term
+    is in SUBCLASSMERGED_CLASSES takes its class label and term; every other subclass maps to itself.
+    Returns {subclass: (label, term id)}. The level name has no underscore because the pipeline reads
+    the level as file_name.split("_")[-3]."""
+    rows = mapping_df[[subclass_key, f"{subclass_key}_uri", class_key, f"{class_key}_uri"]].drop_duplicates()
+    out = {}
+    for sub, sub_uri, cls, cls_uri in rows.itertuples(index=False):
+        if sub_uri in SUBCLASSMERGED_SUBCLASSES:
+            new = SUBCLASSMERGED_SUBCLASSES[sub_uri]
+        elif cls_uri in SUBCLASSMERGED_CLASSES:
+            new = SUBCLASSMERGED_CLASSES[cls_uri]
+        else:
+            new = (sub, sub_uri)
+        if sub in out and out[sub] != new:
+            raise ValueError(f"subclass {sub!r} maps to two subclassmerged labels: {out[sub]} and {new}")
+        out[sub] = new
+    return out
+
+
+def add_subclassmerged(query: pd.DataFrame, mapping_df: pd.DataFrame, subclass_key="subclass_cell_type", class_key="class_cell_type"):
+    """Add subclassmerged_cell_type and subclassmerged_cell_type_uri (full PURL) to query, from its subclass column.
+
+    Labels absent from the map (such as "unknown") keep their subclass label and get no term."""
+    m = subclassmerged_map(mapping_df, subclass_key=subclass_key, class_key=class_key)
+    sub = query[subclass_key]
+    query[SUBCLASSMERGED_KEY] = sub.map({k: v[0] for k, v in m.items()}).fillna(sub)
+    term = sub.map({k: v[1] for k, v in m.items()})
+    query[f"{SUBCLASSMERGED_KEY}_uri"] = "http://purl.obolibrary.org/obo/" + term.str.replace(":", "_")
+    return query

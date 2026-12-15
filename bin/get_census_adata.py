@@ -7,24 +7,25 @@ import os
 from census_utils import *
 
 # Function to parse command line arguments
+# Pipeline assets, relative to this script (bin/../assets)
+ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
+
+
 def parse_arguments():
     parser = argparse.ArgumentParser(description="Download model file based on organism, census version, and tree file.")
     parser.add_argument('--organism', type=str, default='mus_musculus', help='Organism name (e.g., homo_sapiens)')
     parser.add_argument('--census_version', type=str, default='2024-07-01', help='Census version (e.g., 2024-07-01)')
     parser.add_argument('--ref_collections', type=str, nargs = '+', default = [
         "A taxonomy of transcriptomic cell types across the isocortex and hippocampal formation",
-        "An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types",
-        "Adult mouse cortical cell taxonomy revealed by single cell transcriptomics",
-        "Tabula Muris Senis",
-        "Single-cell transcriptomics characterization of oligodendrocytes and microglia in white matter aging"
+        "An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types"
     ]) 
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--organ', type=str, default="brain")
     parser.add_argument('--assay', type=str, nargs = "+", help="Assays to subset from referenc (unnecessary)", default=None)
     parser.add_argument('--tissue', type=str, nargs="+", default = None, help = "tissues to pull from (different from organ, this can select for more specific brain regions)")
     parser.add_argument('--subsample', type=int, help="Number of cells per cell type to subsample from reference", default=50)
-    parser.add_argument('--rename_file', type=str, default="/space/grp/rschwartz/rschwartz/sc-annotation-pipeline-rachel-dev/assets/rename_cells_mus_musculus.tsv")
-    parser.add_argument('--ref_name', type=str, default="whole_cortex", help="Prefix of temporary reference file created")
+    parser.add_argument('--rename_file', type=str, default=os.path.join(ASSETS_DIR, "rename_cells_mus_musculus.tsv"))
+    parser.add_argument('--ref_name', type=str, default="AGGREGATED", help="Prefix of temporary reference file created")
     parser.add_argument('--original_celltype_columns', type=str, default=None)
     parser.add_argument('--author_annotations_path', type=str, default=None)
     

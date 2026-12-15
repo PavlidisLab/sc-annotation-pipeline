@@ -5,9 +5,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## v2.3.0 - 2026-12-15
+
+### `Added`
+
+- New human level `subclassmerged`: the subclass label, except that the vascular subclasses (endothelial cell, pericyte, vascular leptomeningeal cell, smooth muscle cell, erythroid lineage cell) take their class term, brain vascular cell (CL:4023072), and B cell, T cell, macrophage and myeloid cell take their class term, leukocyte (CL:0000738). Microglia and the deep-layer subclasses keep their own labels, as does every other subclass. This replaces `subclassvasc` (added in #62, reverted in #63), which merged only the vascular subclasses. `scvi_classify.py` and `seurat_classify.py` write `<query>_subclassmerged_cell_type.tsv` when given `--subclassmerged`, which `CLASSIFY_SCVI` and `CLASSIFY_SEURAT` pass for `homo_sapiens` only. The mapping is `classify_utils.subclassmerged_map`, driven by two small dicts (`SUBCLASSMERGED_CLASSES` keyed by class term, `SUBCLASSMERGED_SUBCLASSES` keyed by subclass term) over `assets/rename_cells_homo_sapiens.tsv`; the rename map is unchanged. Test: `tests/test_subclassmerged.py`
+- QC and MultiQC report the new level (`process_QC.py` adds any extra `*_cell_type` level found in the classifier output; new MultiQC sections)
+- `assets/cell_type_markers.tsv` has `subclassmerged` rows for all 18 human subclassmerged labels, so the level's MultiQC marker heatmap is not empty. Each copies the genes of the matching subclass row; brain vascular cell and PAX6 GABAergic cortical interneuron copy their class rows, and leukocyte uses PTPRC (the leukocyte class marker) as a placeholder
+- Audit: `tests/test_marker_performance.py` measures the sensitivity and specificity of every marker row on the pipeline reference (needs the reference copies in `MARKER_REF_DIR`; skipped without them). It is an audit to rerun when the markers or the references change, not a release check. Rows below 0.5 sensitivity or 0.7 specificity (11 rows on the 2024-07-01 `AGGREGATED` references built with `params.hs.json` and `params.mm.json`) are listed in `KNOWN_WEAK` and marked strict xfail; the test docstring says how to rebuild the references and refresh the list
+
 ### `Changed`
 
-- Pinned all containers to digests instead of `:latest`: `raschwaa/scanpyenv-minimal@sha256:9ae49fec…3c9b53`, `raschwaa/census-minimal@sha256:3417b659…085e03` and `raschwaa/r4.3-seurat@sha256:127b9a7b…1332d` (the images v2.2.0 was tested with)
+- `ref_collections` brought in line with `params.hs.json` and `params.mm.json`: the human local, per-sample and upload-off test profiles now include Ma et al. (primate DLPFC), and the defaults in `get_census_adata.py` (mouse), `census_utils.get_census` and `seurat_functions.R` (human) match the params files
+- The temporary reference file written by `get_census_adata.py` is now named `AGGREGATED` (was the old default of `--ref_name`), so it is `refs/AGGREGATED.h5ad`
+- Human class and family label `immune` (no term) renamed to leukocyte (CL:0000738) in `assets/rename_cells_homo_sapiens.tsv` for B cell, T cell, macrophage and myeloid cell, and in the class and family rows of `assets/cell_type_markers.tsv` (markers unchanged). Subclassmerged now takes leukocyte from the class term, so `SUBCLASSMERGED_SUBCLASSES` is empty. Microglia keep their own label. Test: `tests/test_subclassmerged.py`
+- `SETUP_SCVI` retries up to twice. On a fresh checkout the scVI model is downloaded into `.cache/scvi_model` (`storeDir`), and a quick download (mouse) could fail with "Missing output file(s)" although the job exited 0, because the head node did not yet see the stored file.
+- Mouse `Prog/IP` now maps to neural progenitor cell (CL:0011020) instead of neural stem cell (CL:0000047) at subclass, class and family (`assets/rename_cells_mus_musculus.tsv`); the marker rows in `assets/cell_type_markers.tsv` follow
+- Human L6 CT now maps to L6 corticothalamic-projecting glutamatergic cortical neuron (CL:4023042) instead of corticothalamic-projecting glutamatergic cortical neuron (CL:4023013) at subclass and subclassmerged (`assets/rename_cells_homo_sapiens.tsv`; class and family unchanged). Mouse keeps CL:4023013
+- Human near-projecting glutamatergic cortical neuron (CL:4023012) now maps to L5/6 near-projecting glutamatergic neuron (CL:4030067) at subclass and subclassmerged (`assets/rename_cells_homo_sapiens.tsv`; class and family unchanged). The human subclass marker row uses the new name. Mouse keeps CL:4023012
+- `params.hs.json` sets `preferredCtaLevel` to `subclassmerged`, which makes it the preferred CTA on human Gemma uploads. Mouse is unchanged (`family`). The `nextflow.config` default is now `null`, which `SCANNOTATE` resolves to `subclassmerged` for `homo_sapiens` and `family` for `mus_musculus`. A run without a params file therefore marks the organism's level as preferred (was `class`). An explicit `--preferredCtaLevel` overrides the organism default. The test profiles no longer set the level; they use the organism default
+- `nextflow_schema.json` accepts `subclassmerged` for `preferredCtaLevel`
+- The `LOAD_CTA` stub reports the CTA name and whether it would be preferred
+- Uploading a new preferred CTA without `-keepCtf` makes Gemma re-create the cell type factor and delete DEAs on the old one (seen on the 2026-12-02 Velmeshev-2019.2 canary); rebuild DEAs after upload
+- Pinned all containers to digests instead of `:latest`: `raschwaa/scanpyenv-minimal@sha256:9ae49fec…3c9b53`, `raschwaa/census-minimal@sha256:3417b659…085e03` and `raschwaa/r4.3-seurat@sha256:127b9a7b…1332d` (the images v2.2.0 was tested with). A stub run and full human and mouse runs on 2026-12-15 succeeded with these digests under the `singularity` profile
+- Scrublet now always runs per sample (`qc_utils.qc_preprocess`). Before, one sample with fewer than 30 cells made it score the whole cohort with one model; now samples below `min_cells_scrublet` (default 30) are skipped and logged, with `predicted_doublet` False and `doublet_score` NaN for their cells (#60). Test: `tests/test_scrublet_per_sample.py`
+- Hardcoded server paths replaced with parameters and script-relative defaults (#67): the module `conda` directives read the new `conda_envs` parameter (also in `nextflow_schema.json`), the R scripts read `CONDA_ENVS`, the Python asset defaults point at this repository's `assets/`, and the `test_*_local` profiles take `gemma_data_dir`. Defaults resolve to the same locations as before
+- `assets/cell_type_markers.tsv` marker genes (QC heatmaps only; no effect on classification):
+  - Human B cell: MS4A1 (was EBF1, IGKC)
+  - Human subclassmerged leukocyte: SKAP1, ITK, CD163 (was the PTPRC placeholder; checked on PsychENCODE MultiomeBrain)
+  - Mouse neural progenitor cell: Dcx, Dlx2, Eomes, Neurod1 at all three levels (were Hes5, Nes, Sox2)
+  - Mouse hippocampus, chosen by specificity in the mouse reference: CA1-ProS Fibcd1, Wfs1 (were Satb2, Glipr, Dlk1, Dcn), CA3 Bok, Nectin3 (were Bok, Fxydz), DG C1ql2, Dsp (was Prox1)
+  - L6b: CTGF/Ctgf renamed to its current symbol CCN2/Ccn2
+
+### `Fixed`
+
+- Human subclass marker rows under the pipeline labels `corticothalamic-projecting glutamatergic cortical neuron` and `PAX6 GABAergic cortical interneuron`, which the subclass heatmap had missed; every label at every level now gets a heatmap row
+- Removed mouse marker rows with no pipeline label and invalid genes (T cell, mature NK T cell, L4 RSP-ACA)
+- Removed the remaining mouse marker rows whose cell type is not a pipeline label at their level (11 subclass rows, and `neuron` at class and family)
 
 ## v2.2.0 - 2026-10-28
 

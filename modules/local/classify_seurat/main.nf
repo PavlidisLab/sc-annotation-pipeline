@@ -2,7 +2,7 @@ process CLASSIFY_SEURAT {
     tag "$query_name"
     label 'process_medium'
 
-    conda "/home/rschwartz/anaconda3/envs/scanpyenv"
+    conda "${params.conda_envs}/scanpyenv"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
         'docker://docker.io/raschwaa/scanpyenv-minimal@sha256:9ae49fec8b61b41ce74d3f5f4ce9d528f7bcbc7677db9cf34496a465523c9b53' :
         'docker.io/raschwaa/scanpyenv-minimal@sha256:9ae49fec8b61b41ce74d3f5f4ce9d528f7bcbc7677db9cf34496a465523c9b53' }"
@@ -22,6 +22,8 @@ process CLASSIFY_SEURAT {
     script:
     def args = task.ext.args ?: ''
     def ref_keys_str = ref_keys.join(' ')
+    // human only: subclass with vascular subclasses and the four immune subclasses merged (the human Gemma default level)
+    def subclassmerged_flag = params.organism == 'homo_sapiens' ? '--subclassmerged' : ''
     """
     python ${projectDir}/bin/seurat_classify.py \\
         --query_path ${query_path} \\
@@ -29,6 +31,7 @@ process CLASSIFY_SEURAT {
         --cutoff ${cutoff} \\
         --mapping_file ${mapping_file} \\
         --ref_keys ${ref_keys_str} \\
+        ${subclassmerged_flag} \\
         ${args}
     """
 
@@ -37,5 +40,6 @@ process CLASSIFY_SEURAT {
     touch ${query_name}_subclass_cell_type.tsv
     touch ${query_name}_class_cell_type.tsv
     touch ${query_name}_family_cell_type.tsv
+    if [ "${params.organism}" = "homo_sapiens" ]; then touch ${query_name}_subclassmerged_cell_type.tsv; fi
     """
 }
