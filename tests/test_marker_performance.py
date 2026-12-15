@@ -17,6 +17,8 @@ Types with fewer than MIN_CELLS cells in the reference are skipped, as are rows 
 reference. Rows listed in KNOWN_WEAK are expected to fail and are marked strict xfail, so fixing a row (or
 breaking a good one) shows up.
 
+This is an audit to rerun when assets/cell_type_markers.tsv or the references change. It is not a release check.
+
 Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python -m pytest -s tests/test_marker_performance.py
 """
 import os
