@@ -44,7 +44,7 @@ def parse_arguments():
     parser.add_argument('--n_neighbors', type=int, default=15, help="neighbors for the knn classifier")
     parser.add_argument('--ref_keys', type=str, nargs="+", default=["subclass_cell_type","class_cell_type"], help="levels of granularity to classify corresponding to column names of rename_cells file")
     parser.add_argument('--mapping_file', type=str, default=os.path.join(ASSETS_DIR, "rename_cells_mus_musculus.tsv"), help="cell type taxonomy mapping file")
-    parser.add_argument('--subclassmerged', action='store_true', help="also write the subclassmerged level (subclass, with vascular subclasses merged into brain vascular cell and B cell, T cell, macrophage and myeloid cell into leukocyte)")
+    parser.add_argument('--subclassmerged', action='store_true', help="also write the subclassmerged level (subclass, with B cell, T cell, macrophage and myeloid cell merged into leukocyte (CL:0000738) and the vascular subclasses into brain vascular cell (CL:4023072); microglia and deep layer types keep their own labels)")
     if __name__ == "__main__":
         known_args = parser.parse_args()
         return known_args
