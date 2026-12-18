@@ -12,7 +12,6 @@
         "Molecular and cellular evolution of the primate dorsolateral prefrontal cortex"
     ],
     "organ": "brain",
-    "nmads": {"mito": 20, "umi": 5, "genes": 5, "counts": 5},
     "process_samples": false,
     "use_staging": true,
     "preferredCtaLevel": "subclassmerged",

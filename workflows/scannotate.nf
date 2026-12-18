@@ -60,6 +60,25 @@ def preferredCtaLevel(p) {
     return p.organism == 'homo_sapiens' ? 'subclassmerged' : 'family'
 }
 
+// QC MADs: params.nmads_by_organism[organism], with any keys in params.nmads on top.
+// No fallback: an organism without an entry, or any metric left unset, stops the run.
+def resolveNmads(p) {
+    def keys = ['umi', 'genes', 'counts', 'mito']
+    def byOrg = (p.nmads_by_organism ?: [:]) as Map
+    def base = byOrg[p.organism] as Map
+    def user = (p.nmads ?: [:]) as Map
+    if (base == null && !user.keySet().containsAll(keys)) {
+        error "No QC nmads configured for organism '${p.organism}'. Set params.nmads_by_organism.${p.organism} " +
+            "or pass all of --nmads.umi, --nmads.genes, --nmads.counts and --nmads.mito."
+    }
+    def nmads = (base ?: [:]) + user
+    def missing = keys.findAll { nmads[it] == null }
+    if (missing) {
+        error "QC nmads for organism '${p.organism}' lack ${missing.join(', ')}. Set them in params.nmads_by_organism.${p.organism} or with --nmads.<key>."
+    }
+    return nmads.subMap(keys)
+}
+
 workflow SCANNOTATE {
 
     take:
@@ -68,6 +87,9 @@ workflow SCANNOTATE {
     study_paths   // string: space-separated or file (optional, legacy)
 
     main:
+
+    nmads = resolveNmads(params)   // fails fast if the organism has no QC MADs
+    log.info "QC nmads (${params.organism}): ${nmads}"
 
     //
     // SUBWORKFLOW: Validate inputs and download/prepare studies
@@ -131,7 +153,7 @@ workflow SCANNOTATE {
         ch_celltypes,
         file(params.gene_mapping),
         file(params.rename_file),
-        params.nmads,
+        nmads,
         params.organism,
         file(params.markers_file),
         params.ref_keys,
@@ -177,7 +199,7 @@ workflow SCANNOTATE {
             cta_protocol,
             cta_protocol_description,
             preferred_cta_level,
-            params.nmads,
+            nmads,
             params.upload_cta ?: false,
             params.upload_clc ?: false,
             params.upload_mask ?: false,
