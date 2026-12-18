@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
-- QC outlier thresholds are now set per organism in `params.nmads_by_organism` (human: UMI 3, genes 3, counts 2.5, mito 10 MADs; mouse: 2.5, 2.5, 2, 6), replacing 5/5/5/20 for both. Each value flags 1% of author-labeled cells per metric, computed per sample and then per study (`sc-manuscript/documents/qc_audit/data_driven_thresholds/`). `--nmads` now holds per-metric overrides on top of the organism entry (default `null`). The mask logic and the Scrublet doublet call are unchanged
+- QC outlier thresholds are now set per organism in `params.nmads_by_organism` (human: UMI 3, genes 3.5, counts 3, mito 10 MADs; mouse: 2.5, 2.5, 2, 6), replacing 5/5/5/20 for both. Each value flags 1% of author-labeled cells per metric, computed per sample and then per study (`sc-manuscript/documents/qc_audit/data_driven_thresholds/`). The human cutoffs were derived from nine studies, mito from four (`all_human/results/cutoffs_by_rate.tsv`); the mouse cutoffs were derived from seven studies and will be redone on 20. `--nmads` now holds per-metric overrides on top of the organism entry (default `null`). The mask logic and the Scrublet doublet call are unchanged
 - No fallback: `SCANNOTATE` stops with an error naming the organism if it has no `nmads_by_organism` entry and `--nmads` does not set all four keys, and `process_QC.py` requires `--nmads` with all four keys (it had a 5/5/5/20 default)
 - `params.hs.json`, `params.mm.json` and the test profiles no longer set `nmads`, so they use the organism defaults
 - `nextflow_schema.json`: `nmads` keys accept non-integer values; new hidden `nmads_by_organism`

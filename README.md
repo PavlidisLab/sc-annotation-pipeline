@@ -261,7 +261,7 @@ With `--classifier seurat`, the pipeline converts the subsampled reference and e
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `--nmads` | Per-metric MAD overrides on top of `nmads_by_organism` | `null` |
-| `--nmads_by_organism` | MADs per metric for each organism | human `[umi: 3, genes: 3, counts: 2.5, mito: 10]`, mouse `[umi: 2.5, genes: 2.5, counts: 2, mito: 6]` |
+| `--nmads_by_organism` | MADs per metric for each organism | human `[umi: 3, genes: 3.5, counts: 3, mito: 10]`, mouse `[umi: 2.5, genes: 2.5, counts: 2, mito: 6]` |
 
 The `nmads` parameter accepts a map with separate thresholds for each QC metric:
 - `mito`: Mitochondrial content outliers
@@ -365,10 +365,10 @@ where $X$ is the NMAD threshold for that metric (configurable via `--nmads`) and
 | Metric | scanpy field | nmads key | Default |
 |--------|--------------|-----------|---------|
 | Mitochondrial | `pct_counts_mito` | `mito` | 10 (human), 6 (mouse) |
-| Gene content | `log1p_n_genes_by_counts` | `genes` | 3 (human), 2.5 (mouse) |
+| Gene content | `log1p_n_genes_by_counts` | `genes` | 3.5 (human), 2.5 (mouse) |
 | UMI content | `log1p_total_counts` | `umi` | 3 (human), 2.5 (mouse) |
 
-**How the defaults were chosen:** We set each threshold per metric and per organism to the number of MADs that flagged 1% of author-labeled cells, computed per sample, then as the median within each study and the median over studies (4 human and 7 mouse studies; `sc-manuscript/documents/qc_audit/data_driven_thresholds/results/insample_cutoffs.tsv`, rounded). The mitochondrial threshold used only studies with chrM genes (3 human, 5 mouse) and flags no cells in samples without them. Together the four metrics flagged 4% of labeled cells in human and 7% in mouse, compared with under 0.1% at the previous defaults of 5 MADs (20 for mito) (`results/or_panel_summary.tsv`). Doublets still use the Scrublet automatic threshold.
+**How the defaults were chosen:** We set each threshold per metric and per organism to the number of MADs that flagged 1% of author-labeled cells, computed per sample, then as the median within each study and the median over studies, rounded to the nearest 0.5. The human cutoffs were derived from nine studies (`sc-manuscript/documents/qc_audit/data_driven_thresholds/all_human/results/cutoffs_by_rate.tsv`, 1% rows); the mitochondrial cutoff was derived from the four of them with chrM genes and flags no cells in samples without them. The mouse cutoffs were derived from seven studies, five for mito (`sc-manuscript/documents/qc_audit/data_driven_thresholds/results/insample_cutoffs.tsv`). Together the four metrics flagged a median of 3.7% of labeled cells per study in human (`all_human/results/full_mask_summary.tsv`) and 6.8% in mouse, compared with under 0.1% at the previous defaults of 5 MADs (20 for mito) (`results/or_panel_summary.tsv`). Doublets still use the Scrublet automatic threshold.
 
 ### Counts Outliers
 
@@ -382,7 +382,7 @@ where fitted values come from: $\ln(\mathrm{genes}+1) \sim \ln(\mathrm{counts}+1
 
 Outliers: $\lvert r_i - \mathrm{median}(r) \rvert > X \cdot \mathrm{MAD}(r)$
 
-The threshold $X$ is controlled by `--nmads.counts` (default: 2.5 for human, 2 for mouse).
+The threshold $X$ is controlled by `--nmads.counts` (default: 3 for human, 2 for mouse).
 
 ### Doublet Detection
 

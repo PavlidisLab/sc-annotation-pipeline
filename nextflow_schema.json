@@ -184,7 +184,7 @@
                 "nmads_by_organism": {
                     "type": "object",
                     "description": "MADs per metric for each organism (keys umi, genes, counts, mito).",
-                    "help_text": "homo_sapiens: umi 3, genes 3, counts 2.5, mito 10; mus_musculus: umi 2.5, genes 2.5, counts 2, mito 6. Each flags about 1% of author-labeled cells per metric. An organism without an entry stops the run unless --nmads sets all four keys.",
+                    "help_text": "homo_sapiens: umi 3, genes 3.5, counts 3, mito 10 (nine studies, mito four); mus_musculus: umi 2.5, genes 2.5, counts 2, mito 6. Each flags about 1% of author-labeled cells per metric. An organism without an entry stops the run unless --nmads sets all four keys.",
                     "fa_icon": "fas fa-exclamation-triangle",
                     "hidden": true
                 }
