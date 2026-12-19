@@ -155,41 +155,38 @@
             "properties": {
                 "nmads": {
                     "type": "object",
-                    "description": "Number of MADs for outlier detection per metric.",
-                    "help_text": "Map with per-metric NMAD thresholds. Keys: mito (mitochondrial), umi (UMI counts), genes (gene counts), counts (genes vs UMI relationship). Cells are marked as outliers if their QC metrics deviate by more than this many Median Absolute Deviations from the median.",
+                    "description": "Per-metric MAD overrides on top of nmads_by_organism.",
+                    "help_text": "Map with per-metric NMAD thresholds. Keys: mito (mitochondrial), umi (UMI counts), genes (gene counts), counts (genes vs UMI relationship). Cells are marked as outliers if their QC metrics deviate by more than this many Median Absolute Deviations from the median. Unset keys come from nmads_by_organism for params.organism; the run stops if a key is set in neither.",
                     "fa_icon": "fas fa-exclamation-triangle",
-                    "default": {
-                        "mito": 20,
-                        "umi": 5,
-                        "genes": 5,
-                        "counts": 5
-                    },
                     "properties": {
                         "mito": {
-                            "type": "integer",
-                            "default": 20,
+                            "type": "number",
                             "description": "MADs for mitochondrial content outliers",
-                            "minimum": 1
+                            "minimum": 0
                         },
                         "umi": {
-                            "type": "integer",
-                            "default": 5,
+                            "type": "number",
                             "description": "MADs for UMI count outliers",
-                            "minimum": 1
+                            "minimum": 0
                         },
                         "genes": {
-                            "type": "integer",
-                            "default": 5,
+                            "type": "number",
                             "description": "MADs for gene count outliers",
-                            "minimum": 1
+                            "minimum": 0
                         },
                         "counts": {
-                            "type": "integer",
-                            "default": 5,
+                            "type": "number",
                             "description": "MADs for genes vs UMI relationship outliers",
-                            "minimum": 1
+                            "minimum": 0
                         }
                     }
+                },
+                "nmads_by_organism": {
+                    "type": "object",
+                    "description": "MADs per metric for each organism (keys umi, genes, counts, mito).",
+                    "help_text": "homo_sapiens: umi 3, genes 3.5, counts 3, mito 10 (nine studies, mito four); mus_musculus: umi 2.5, genes 2.5, counts 2, mito 6. Each flags about 1% of author-labeled cells per metric. An organism without an entry stops the run unless --nmads sets all four keys.",
+                    "fa_icon": "fas fa-exclamation-triangle",
+                    "hidden": true
                 }
             }
         },
