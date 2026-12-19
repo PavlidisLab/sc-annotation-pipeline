@@ -14,11 +14,12 @@ workflow QC_REPORTING {
 
     take:
     ch_studies           // channel: [ study_name, study_path ]
+    ch_input_filtered    // channel: [ study_name, boolean ] - true: no MAD flags in the mask
     ch_raw               // channel: [ study_name, query_name, raw.h5ad ]
     ch_celltypes         // channel: [ study_name, celltype.tsv ]
     gene_mapping         // path: gene mapping file
     rename_file          // path: cell type renaming file
-    nmads                // integer: number of MADs for outlier detection
+    nmads                // map: MADs per metric (umi, genes, counts, mito)
     organism             // string: organism name
     markers_file         // path: marker genes file
     cell_type_keys       // list: cell type annotation keys
@@ -42,10 +43,11 @@ workflow QC_REPORTING {
     ch_qc_input = ch_celltypes_grouped
         .combine(ch_raw, by: 0)
         .combine(ch_meta, by: 0)
+        .combine(ch_input_filtered, by: 0)
 
     // Reorder for PROCESS_QC input
-    ch_qc_input = ch_qc_input.map { study_name, celltypes, query_name, raw_path, meta_path ->
-        tuple(study_name, query_name, celltypes, raw_path, meta_path)
+    ch_qc_input = ch_qc_input.map { study_name, celltypes, query_name, raw_path, meta_path, input_filtered ->
+        tuple(study_name, query_name, celltypes, raw_path, meta_path, input_filtered)
     }
 
     // Run QC analysis

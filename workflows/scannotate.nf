@@ -79,6 +79,31 @@ def resolveNmads(p) {
     return nmads.subMap(keys)
 }
 
+// input_filtered: is each study's input already filtered (author object) or not (raw GEO MEX)?
+// No default and no guessing from labels. With --input the samplesheet needs an input_filtered column
+// (true/false per row); with --study_names/--study_paths, --input_filtered applies to every study.
+def resolveInputFiltered(p) {
+    if (p.input) {
+        def header = file(p.input).readLines().find { it.trim() }?.split(',')*.trim() ?: []
+        if (!('input_filtered' in header)) {
+            error "Samplesheet ${p.input} has no input_filtered column. Add one (true/false per row): true if the " +
+                "study is already filtered (e.g. an author h5ad/rds with labels), false if unfiltered (e.g. a GEO MEX). " +
+                "Samplesheets written before this column existed must be updated; there is no default."
+        }
+        if (p.input_filtered != null) {
+            error "--input_filtered is set together with --input. Set input_filtered per study in the samplesheet column instead."
+        }
+        return null
+    }
+    def text = p.input_filtered?.toString()?.trim()?.toLowerCase()
+    if (!(text in ['true', 'false'])) {
+        error "input_filtered is not set (got '${p.input_filtered}'). Pass --input_filtered true (studies already " +
+            "filtered, e.g. author objects) or --input_filtered false (unfiltered, e.g. GEO MEX), or use a " +
+            "samplesheet (--input) with an input_filtered column. There is no default."
+    }
+    return text == 'true'
+}
+
 workflow SCANNOTATE {
 
     take:
@@ -90,6 +115,8 @@ workflow SCANNOTATE {
 
     nmads = resolveNmads(params)   // fails fast if the organism has no QC MADs
     log.info "QC nmads (${params.organism}): ${nmads}"
+    input_filtered = resolveInputFiltered(params)   // fails fast if the setting is missing
+    log.info "input_filtered: ${params.input ? 'per study, from the samplesheet column' : input_filtered}"
 
     //
     // SUBWORKFLOW: Validate inputs and download/prepare studies
@@ -98,9 +125,11 @@ workflow SCANNOTATE {
         input,
         study_names,
         study_paths,
-        params.use_staging
+        params.use_staging,
+        input_filtered
     )
-    ch_studies = INPUT_CHECK.out.studies
+    ch_studies        = INPUT_CHECK.out.studies
+    ch_input_filtered = INPUT_CHECK.out.input_filtered
 
     //
     // SUBWORKFLOW: Prepare reference data (scVI model + Census data)
@@ -149,6 +178,7 @@ workflow SCANNOTATE {
     //
     QC_REPORTING(
         ch_studies,
+        ch_input_filtered,
         ch_raw,
         ch_celltypes,
         file(params.gene_mapping),

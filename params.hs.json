@@ -6,6 +6,7 @@
     "subsample_ref": 500,
     "study_paths": null,
     "study_names": null,
+    "input_filtered": null,
     "ref_collections": [
         "Transcriptomic cytoarchitecture reveals principles of human neocortex organization",
         "SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas",

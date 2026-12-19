@@ -177,14 +177,33 @@ def flag_mito_genes(var, mito_ids=None):
     return pd.Series(mask, index=var.index), rule
 
 
-def get_qc_metrics(query, nmads):
+# MAD-based flags that input_filtered=true turns off (Scrublet's predicted_doublet is not one of them).
+MAD_OUTLIER_COLUMNS = ["umi_outlier", "genes_outlier", "counts_outlier", "mito_outlier"]
+
+
+def parse_input_filtered(value):
+    """Parse an input_filtered setting ('true'/'false', any case, or a bool). Anything else is an error; no default."""
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower() if value is not None else ""
+    if text in ("true", "false"):
+        return text == "true"
+    raise ValueError(f"input_filtered must be true or false, got {value!r}; set it per study in the samplesheet "
+                     "column input_filtered (or --input_filtered with --study_names/--study_paths)")
+
+
+def get_qc_metrics(query, nmads, input_filtered):
     """
     Calculate QC metrics and flag outliers.
 
     Parameters:
         query: AnnData object
         nmads: dict with keys 'mito', 'umi', 'genes', 'counts' for per-metric NMAD values.
+        input_filtered: True if the input is already filtered (e.g. an author object). The QC metrics
+            are still computed, but no cell gets a MAD flag (MAD_OUTLIER_COLUMNS all False).
+            predicted_doublet from Scrublet is left as it is. Required; there is no default.
     """
+    input_filtered = parse_input_filtered(input_filtered)
 
     query.var["mito"], query.uns["mito_rule"] = flag_mito_genes(query.var)
     query.var["ribo"] = query.var["feature_name"].str.startswith(("RP", "Rp", "rp"))
@@ -215,6 +234,11 @@ def get_qc_metrics(query, nmads):
         query.obs["log1p_n_genes_by_counts"] > (query.obs["log1p_total_counts"] * slope + (intercept + lm_dict["intercept_adjustment"]))
         ) #| (
       #  query.obs["umi_outlier"] ) | (query.obs["genes_outlier"])
+
+    if input_filtered:
+        # the authors already filtered these cells; report metrics but flag none of them by MADs
+        for col in MAD_OUTLIER_COLUMNS:
+            query.obs[col] = False
 
 
     metrics = ["counts_outlier", "mito_outlier", "ribo_outlier", "hb_outlier", "umi_outlier", "genes_outlier", "predicted_doublet"]

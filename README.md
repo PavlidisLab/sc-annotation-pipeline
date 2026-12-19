@@ -84,11 +84,11 @@ nextflow run main.nf -profile conda -params-file params.mm.json \
 
 # Mouse studies (from study names)
 nextflow run main.nf -profile conda -params-file params.mm.json \
-    --study_names "GSE154208 GSE123456"
+    --study_names "GSE154208 GSE123456" --input_filtered false
 
 # Human studies (from paths)
 nextflow run main.nf -profile conda -params-file params.hs.json \
-    --study_paths "/path/to/study1 /path/to/study2"
+    --study_paths "/path/to/study1 /path/to/study2" --input_filtered false
 
 # Run with human test profile
 nextflow run main.nf -profile test_human,conda
@@ -116,10 +116,10 @@ A samplesheet is a CSV file that allows you to mix studies to download and local
 **Format:**
 
 ```csv
-sample,study_name,study_path
-GSE154208,GSE154208,
-GSE123456,GSE123456,
-local_study,,/path/to/local/data
+sample,study_name,study_path,input_filtered
+GSE154208,GSE154208,,false
+GSE123456,GSE123456,,false
+author_object,,/path/to/author.h5ad,true
 ```
 
 | Column | Required | Description |
@@ -127,8 +127,11 @@ local_study,,/path/to/local/data
 | `sample` | Yes | Unique sample identifier |
 | `study_name` | No* | Study name to download from Gemma |
 | `study_path` | No* | Path to pre-downloaded MEX data, or a single pre-combined `.h5ad` file |
+| `input_filtered` | Yes | `true` if the study is already filtered, `false` if not (see [Already-filtered input](#already-filtered-input)) |
 
 *At least one of `study_name` or `study_path` must be provided per row.
+
+Samplesheets written before `input_filtered` existed stop with an error naming the missing column; add the column with `true` or `false` on every row.
 
 **Example usage:**
 
@@ -223,6 +226,7 @@ nextflow run main.nf -profile conda -work-dir /scratch/my_workdir ...
 | `--input` | Samplesheet CSV file (recommended) | `null` |
 | `--study_names` | Study names (space-separated or file, legacy) | `null` |
 | `--study_paths` | Study paths (space-separated or file, legacy) | `null` |
+| `--input_filtered` | With `--study_names`/`--study_paths` only: `true` or `false` for every study; required there | `null` (no default) |
 | `--outdir` | Output directory | Auto-generated with timestamp |
 | `--publish_dir_mode` | Method for publishing files | `copy` |
 
@@ -273,6 +277,12 @@ The pipeline takes each threshold from `nmads_by_organism` for `--organism`; key
 ```bash
 nextflow run main.nf --nmads.mito 3 --nmads.counts 4
 ```
+
+#### Already-filtered input
+
+The MAD thresholds assume unfiltered input. Inputs differ: a GEO MEX without labels is usually unfiltered, while an author object (`.h5ad` or `.rds`) with labels has already been filtered by the authors, so MAD flags on it would mark cells the authors kept. Each study therefore needs an explicit `input_filtered` setting, in the samplesheet column with `--input` or with `--input_filtered` for `--study_names`/`--study_paths`. The pipeline does not guess it from the labels and has no default; a run without it stops with an error naming where to set it, and setting `--input_filtered` together with `--input` also stops the run.
+
+With `input_filtered` true, the QC metrics and plots are computed and reported as usual, but no cell gets a MAD flag: `umi_outlier`, `genes_outlier`, `counts_outlier` and `mito_outlier` are false for every cell in the CLC file, and the mask marks only Scrublet doublets. With `false`, the flags are the same as before. Scrublet doublet calls do not depend on this setting.
 
 ### Asset Files
 

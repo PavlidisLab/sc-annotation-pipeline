@@ -5,6 +5,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### `Added`
+
+- Required per-study configuration `input_filtered` (true/false): a samplesheet column with `--input`, or `--input_filtered` with `--study_names`/`--study_paths`. With true (input already filtered, e.g. an author object with labels), QC metrics are computed and reported but no cell gets a MAD flag (`umi_outlier`, `genes_outlier`, `counts_outlier`, `mito_outlier` false; the mask holds only Scrublet doublets). With false, flags are as before. No default and no guessing from labels: `SCANNOTATE` stops if the samplesheet has no `input_filtered` column (existing samplesheets must add it), if a row has another value, if `--input_filtered` is unset without a samplesheet, or if it is set together with `--input`. `process_QC.py` requires `--input_filtered` and `qc_utils.get_qc_metrics` requires `input_filtered`. Scrublet doublet flagging is unchanged. Test: `tests/test_input_filtered.py`
+- `assets/samplesheet.csv`, `assets/test-human-samplesheet.csv` and the local test profiles set `input_filtered` to false; `params.hs.json` and `params.mm.json` list it as `null`
+
 ### `Changed`
 
 - QC outlier thresholds are now set per organism in `params.nmads_by_organism` (human: UMI 3, genes 3.5, counts 3, mito 10 MADs; mouse: 2.5, 2.5, 2, 6), replacing 5/5/5/20 for both. Each value flags 1% of author-labeled cells per metric, computed per sample and then per study (`sc-manuscript/documents/qc_audit/data_driven_thresholds/`). The human cutoffs were derived from nine studies, mito from four (`all_human/results/cutoffs_by_rate.tsv`); the mouse cutoffs were derived from seven studies and will be redone on 20. `--nmads` now holds per-metric overrides on top of the organism entry (default `null`). The mask logic and the Scrublet doublet call are unchanged

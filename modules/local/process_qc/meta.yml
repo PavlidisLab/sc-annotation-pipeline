@@ -25,6 +25,9 @@ input:
   - sample_meta:
       type: file
       description: Sample metadata from Gemma
+  - input_filtered:
+      type: boolean
+      description: true if the study input is already filtered; QC metrics are computed but no cell gets a MAD flag (Scrublet doublets unchanged)
   - gene_mapping:
       type: file
       description: Gene ID mapping file
@@ -32,8 +35,8 @@ input:
       type: file
       description: Cell type renaming file
   - nmads:
-      type: integer
-      description: Number of MADs for outlier detection
+      type: map
+      description: MADs per metric (umi, genes, counts, mito)
   - organism:
       type: string
       description: Organism name
