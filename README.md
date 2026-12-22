@@ -148,11 +148,11 @@ Download studies directly from Gemma by name:
 ```bash
 # Space-separated list
 nextflow run main.nf -profile conda -params-file params.mm.json \
-    --study_names "experiment1 experiment2"
+    --study_names "experiment1 experiment2" --input_filtered false
 
 # Text file (one study per line)
 nextflow run main.nf -profile conda -params-file params.mm.json \
-    --study_names studies.txt
+    --study_names studies.txt --input_filtered false
 ```
 
 #### From Study Paths (Legacy)
@@ -162,11 +162,11 @@ Use pre-downloaded MEX data, without needing Gemma credentials:
 ```bash
 # Space-separated list
 nextflow run main.nf -profile conda -params-file params.mm.json \
-    --study_paths "/data/gemma/experiment1 /data/gemma/experiment2"
+    --study_paths "/data/gemma/experiment1 /data/gemma/experiment2" --input_filtered false
 
 # Text file (one path per line)
 nextflow run main.nf -profile conda -params-file params.mm.json \
-    --study_paths paths.txt
+    --study_paths paths.txt --input_filtered false
 ```
 
 Each path can be either a directory of per-sample MEX subdirectories, or a single pre-combined `.h5ad` file. A directory containing more than one `.h5ad` file is not supported — the pipeline only accepts one `.h5ad` per study.
