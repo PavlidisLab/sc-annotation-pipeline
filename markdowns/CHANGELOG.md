@@ -5,6 +5,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## v2.4.0 - 2026-12-22
+
 ### `Added`
 
 - Required per-study configuration `input_filtered` (true/false): a samplesheet column with `--input`, or `--input_filtered` with `--study_names`/`--study_paths`. With true (input already filtered, e.g. an author object with labels), QC metrics are computed and reported but no cell gets a MAD flag (`umi_outlier`, `genes_outlier`, `counts_outlier`, `mito_outlier` false; the mask holds only Scrublet doublets). With false, flags are as before. No default and no guessing from labels: `SCANNOTATE` stops if the samplesheet has no `input_filtered` column (existing samplesheets must add it), if a row has another value, if `--input_filtered` is unset without a samplesheet, or if it is set together with `--input`. `process_QC.py` requires `--input_filtered` and `qc_utils.get_qc_metrics` requires `input_filtered`. Scrublet doublet flagging is unchanged. Test: `tests/test_input_filtered.py`
