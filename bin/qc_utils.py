@@ -188,7 +188,8 @@ def flag_mito_genes(var, mito_ids=None):
     return pd.Series(mask, index=var.index), rule
 
 
-# MAD-based flags that input_filtered=true turns off (Scrublet's predicted_doublet is not one of them).
+# Flags that input_filtered=true turns off: the MAD flags. The Scrublet call (predicted_doublet) is still reported
+# but is not counted in total_outlier or the mask (see get_qc_metrics and write_mask_file).
 MAD_OUTLIER_COLUMNS = ["umi_outlier", "genes_outlier", "counts_outlier", "mito_outlier"]
 
 
@@ -212,7 +213,8 @@ def get_qc_metrics(query, nmads, input_filtered):
         nmads: dict with keys 'mito', 'umi', 'genes', 'counts' for per-metric NMAD values.
         input_filtered: True if the input is already filtered (e.g. an author object). The QC metrics
             are still computed, but no cell gets a MAD flag (MAD_OUTLIER_COLUMNS all False).
-            predicted_doublet from Scrublet is left as it is. Required; there is no default.
+            predicted_doublet from Scrublet is still reported but not counted in total_outlier/non_outlier,
+            so it stays out of the mask. Required; there is no default.
     """
     input_filtered = parse_input_filtered(input_filtered)
 
@@ -255,6 +257,9 @@ def get_qc_metrics(query, nmads, input_filtered):
     metrics = ["counts_outlier", "mito_outlier", "ribo_outlier", "hb_outlier", "umi_outlier", "genes_outlier", "predicted_doublet"]
     # Ensure all metrics exist as boolean columns
     existing_metrics = [m for m in metrics if m in query.obs.columns]
+    if input_filtered:
+        # doublet flags apply to unfiltered input only; the call itself stays in obs for reporting
+        existing_metrics = [m for m in existing_metrics if m != "predicted_doublet"]
     # Calculate total_outlier efficiently
     query.obs["total_outlier"] = query.obs[existing_metrics].any(axis=1)
 

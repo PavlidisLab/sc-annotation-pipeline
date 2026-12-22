@@ -282,7 +282,7 @@ nextflow run main.nf --nmads.mito 3 --nmads.counts 4
 
 The MAD thresholds assume unfiltered input. Inputs differ: a GEO MEX without labels is usually unfiltered, while an author object (`.h5ad` or `.rds`) with labels has already been filtered by the authors, so MAD flags on it would mark cells the authors kept. Each study therefore needs an explicit `input_filtered` setting, in the samplesheet column with `--input` or with `--input_filtered` for `--study_names`/`--study_paths`. The pipeline does not guess it from the labels and has no default; a run without it stops with an error naming where to set it, and setting `--input_filtered` together with `--input` also stops the run.
 
-With `input_filtered` true, the QC metrics and plots are computed and reported as usual, but no cell gets a MAD flag: `umi_outlier`, `genes_outlier`, `counts_outlier` and `mito_outlier` are false for every cell in the CLC file, and the mask marks only Scrublet doublets. With `false`, the flags are the same as before. Scrublet doublet calls do not depend on this setting.
+With `input_filtered` true, the QC metrics and plots are computed and reported as usual, but no cell gets a MAD flag: `umi_outlier`, `genes_outlier`, `counts_outlier` and `mito_outlier` are false for every cell in the CLC file, and Scrublet doublets are also left out of the mask (the doublet score and call are still computed and written to the CLC file), so the mask is empty. With `false`, the flags are the same as before and doublets are masked.
 
 ### Asset Files
 
