@@ -84,11 +84,11 @@ nextflow run main.nf -profile conda -params-file params.mm.json \
 
 # Mouse studies (from study names)
 nextflow run main.nf -profile conda -params-file params.mm.json \
-    --study_names "GSE154208 GSE123456"
+    --study_names "GSE154208 GSE123456" --input_filtered false
 
 # Human studies (from paths)
 nextflow run main.nf -profile conda -params-file params.hs.json \
-    --study_paths "/path/to/study1 /path/to/study2"
+    --study_paths "/path/to/study1 /path/to/study2" --input_filtered false
 
 # Run with human test profile
 nextflow run main.nf -profile test_human,conda
@@ -116,10 +116,10 @@ A samplesheet is a CSV file that allows you to mix studies to download and local
 **Format:**
 
 ```csv
-sample,study_name,study_path
-GSE154208,GSE154208,
-GSE123456,GSE123456,
-local_study,,/path/to/local/data
+sample,study_name,study_path,input_filtered
+GSE154208,GSE154208,,false
+GSE123456,GSE123456,,false
+author_object,,/path/to/author.h5ad,true
 ```
 
 | Column | Required | Description |
@@ -127,8 +127,11 @@ local_study,,/path/to/local/data
 | `sample` | Yes | Unique sample identifier |
 | `study_name` | No* | Study name to download from Gemma |
 | `study_path` | No* | Path to pre-downloaded MEX data, or a single pre-combined `.h5ad` file |
+| `input_filtered` | Yes | `true` if the study is already filtered, `false` if not (see [Already-filtered input](#already-filtered-input)) |
 
 *At least one of `study_name` or `study_path` must be provided per row.
+
+Samplesheets written before `input_filtered` existed stop with an error naming the missing column; add the column with `true` or `false` on every row.
 
 **Example usage:**
 
@@ -145,11 +148,11 @@ Download studies directly from Gemma by name:
 ```bash
 # Space-separated list
 nextflow run main.nf -profile conda -params-file params.mm.json \
-    --study_names "experiment1 experiment2"
+    --study_names "experiment1 experiment2" --input_filtered false
 
 # Text file (one study per line)
 nextflow run main.nf -profile conda -params-file params.mm.json \
-    --study_names studies.txt
+    --study_names studies.txt --input_filtered false
 ```
 
 #### From Study Paths (Legacy)
@@ -159,11 +162,11 @@ Use pre-downloaded MEX data, without needing Gemma credentials:
 ```bash
 # Space-separated list
 nextflow run main.nf -profile conda -params-file params.mm.json \
-    --study_paths "/data/gemma/experiment1 /data/gemma/experiment2"
+    --study_paths "/data/gemma/experiment1 /data/gemma/experiment2" --input_filtered false
 
 # Text file (one path per line)
 nextflow run main.nf -profile conda -params-file params.mm.json \
-    --study_paths paths.txt
+    --study_paths paths.txt --input_filtered false
 ```
 
 Each path can be either a directory of per-sample MEX subdirectories, or a single pre-combined `.h5ad` file. A directory containing more than one `.h5ad` file is not supported — the pipeline only accepts one `.h5ad` per study.
@@ -223,6 +226,7 @@ nextflow run main.nf -profile conda -work-dir /scratch/my_workdir ...
 | `--input` | Samplesheet CSV file (recommended) | `null` |
 | `--study_names` | Study names (space-separated or file, legacy) | `null` |
 | `--study_paths` | Study paths (space-separated or file, legacy) | `null` |
+| `--input_filtered` | With `--study_names`/`--study_paths` only: `true` or `false` for every study; required there | `null` (no default) |
 | `--outdir` | Output directory | Auto-generated with timestamp |
 | `--publish_dir_mode` | Method for publishing files | `copy` |
 
@@ -246,7 +250,7 @@ nextflow run main.nf -profile conda -work-dir /scratch/my_workdir ...
 | `--cutoff` | Min probability (rf, knn) or top Seurat prediction score (seurat) to assign a label | `0` |
 | `--seed` | Random seed | `42` |
 | `--process_samples` | Process samples individually | `false` |
-| `--preferredCtaLevel` | Preferred annotation level (`subclass`, `subclassmerged`, `class`, `family`); `params.hs.json` uses `subclassmerged` (human only: subclass with vascular subclasses merged into brain vascular cell and B cell, T cell, macrophage and myeloid cell into leukocyte), `params.mm.json` uses `family`. Unset, the pipeline picks the organism default; an explicit value always wins | `subclassmerged` (human), `family` (mouse) |
+| `--preferredCtaLevel` | Preferred annotation level (`subclass`, `subclassmerged`, `class`, `family`); `params.hs.json` uses `subclassmerged` (human only: subclass with B cell, T cell, macrophage and myeloid cell merged into leukocyte (CL:0000738) and the vascular subclasses into brain vascular cell (CL:4023072); microglia and deep layer types keep their own labels), `params.mm.json` uses `family`. Unset, the pipeline picks the organism default; an explicit value always wins | `subclassmerged` (human), `family` (mouse) |
 | `--seurat_normalization` | Seurat normalization (`SCT` or `LogNormalize`) | `SCT` |
 | `--seurat_dims` | PCA dimensions for anchors | `50` |
 | `--seurat_nfeatures` | Variable features | `2000` |
@@ -260,7 +264,8 @@ With `--classifier seurat`, the pipeline converts the subsampled reference and e
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
-| `--nmads` | MADs for outlier detection (map with per-metric thresholds) | `[mito: 20, umi: 5, genes: 5, counts: 5]` |
+| `--nmads` | Per-metric MAD overrides on top of `nmads_by_organism` | `null` |
+| `--nmads_by_organism` | MADs per metric for each organism | human `[umi: 3, genes: 3.5, counts: 3, mito: 10]`, mouse `[umi: 2.5, genes: 2.5, counts: 2, mito: 6]` |
 
 The `nmads` parameter accepts a map with separate thresholds for each QC metric:
 - `mito`: Mitochondrial content outliers
@@ -268,10 +273,16 @@ The `nmads` parameter accepts a map with separate thresholds for each QC metric:
 - `genes`: Gene count outliers
 - `counts`: Counts relationship outliers (genes vs UMI linear model)
 
-Override specific metrics on the command line:
+The pipeline takes each threshold from `nmads_by_organism` for `--organism`; keys set with `--nmads` replace those values. There is no fallback: a run stops with an error if the organism has no entry in `nmads_by_organism` and `--nmads` does not set all four keys. Override specific metrics on the command line:
 ```bash
 nextflow run main.nf --nmads.mito 3 --nmads.counts 4
 ```
+
+#### Already-filtered input
+
+The MAD thresholds assume unfiltered input. Inputs differ: a GEO MEX without labels is usually unfiltered, while an author object (`.h5ad` or `.rds`) with labels has already been filtered by the authors, so MAD flags on it would mark cells the authors kept. Each study therefore needs an explicit `input_filtered` setting, in the samplesheet column with `--input` or with `--input_filtered` for `--study_names`/`--study_paths`. The pipeline does not guess it from the labels and has no default; a run without it stops with an error naming where to set it, and setting `--input_filtered` together with `--input` also stops the run.
+
+With `input_filtered` true, the QC metrics and plots are computed and reported as usual, but no cell gets a MAD flag: `umi_outlier`, `genes_outlier`, `counts_outlier` and `mito_outlier` are false for every cell in the CLC file, and the mask marks only Scrublet doublets. With `false`, the flags are the same as before. Scrublet doublet calls do not depend on this setting.
 
 ### Asset Files
 
@@ -363,11 +374,11 @@ where $X$ is the NMAD threshold for that metric (configurable via `--nmads`) and
 
 | Metric | scanpy field | nmads key | Default |
 |--------|--------------|-----------|---------|
-| Mitochondrial | `pct_counts_mito` | `mito` | 20 |
-| Gene content | `log1p_n_genes_by_counts` | `genes` | 5 |
-| UMI content | `log1p_total_counts` | `umi` | 5 |
+| Mitochondrial | `pct_counts_mito` | `mito` | 10 (human), 6 (mouse) |
+| Gene content | `log1p_n_genes_by_counts` | `genes` | 3.5 (human), 2.5 (mouse) |
+| UMI content | `log1p_total_counts` | `umi` | 3 (human), 2.5 (mouse) |
 
-**Note on mitochondrial threshold:** The default `mito` threshold is set higher (20 MADs) than other metrics because certain cell types (e.g., astrocytes)  exhibit higher mitochondrial gene expression. A stricter threshold can lead to disproportionate false-positive outlier calls for these cell types.
+**How the defaults were chosen:** We set each threshold per metric and per organism to the number of MADs that flagged 1% of author-labeled cells, computed per sample, then as the median within each study and the median over studies, rounded to the nearest 0.5. The human cutoffs were derived from nine studies (`sc-manuscript/documents/qc_audit/data_driven_thresholds/all_human/results/cutoffs_by_rate.tsv`, 1% rows); the mitochondrial cutoff was derived from the four of them with chrM genes and flags no cells in samples without them. The mouse cutoffs were derived from seven studies, five for mito (`sc-manuscript/documents/qc_audit/data_driven_thresholds/results/insample_cutoffs.tsv`). Together the four metrics flagged a median of 3.7% of labeled cells per study in human (`all_human/results/full_mask_summary.tsv`) and 6.8% in mouse, compared with under 0.1% at the previous defaults of 5 MADs (20 for mito) (`results/or_panel_summary.tsv`). Doublets still use the Scrublet automatic threshold.
 
 ### Counts Outliers
 
@@ -381,7 +392,7 @@ where fitted values come from: $\ln(\mathrm{genes}+1) \sim \ln(\mathrm{counts}+1
 
 Outliers: $\lvert r_i - \mathrm{median}(r) \rvert > X \cdot \mathrm{MAD}(r)$
 
-The threshold $X$ is controlled by `--nmads.counts` (default: 5).
+The threshold $X$ is controlled by `--nmads.counts` (default: 3 for human, 2 for mouse).
 
 ### Doublet Detection
 

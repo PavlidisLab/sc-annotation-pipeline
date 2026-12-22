@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import argparse
 import json
+import sys
 from qc_utils import *
 from marker_utils import *
 from PIL import Image
@@ -30,7 +31,10 @@ def parse_arguments():
     parser.add_argument('--assigned_celltypes_paths', type=str, nargs="+", required=True)
     parser.add_argument('--markers_file', type=str, default=os.path.join(ASSETS_DIR, "cell_type_markers.tsv"))
     parser.add_argument('--gene_mapping', type=str, default=os.path.join(ASSETS_DIR, "gemma_genes.tsv"))
-    parser.add_argument('--nmads', type=str, default='{"mito":20,"umi":5,"genes":5,"counts":5}')
+    parser.add_argument('--nmads', type=str, required=True,
+                        help='JSON map of MADs per metric with keys umi, genes, counts, mito (no default; set per organism in nextflow.config)')
+    parser.add_argument('--input_filtered', type=str, required=True, choices=["true", "false"],
+                        help='true if the study input is already filtered (no MAD flags in the mask); false to flag MAD outliers. No default')
     parser.add_argument('--sample_meta', type=str, required=True)
     parser.add_argument('--cell_type_keys', type=str, nargs="+", default=["subclass_cell_type","class_cell_type","family_cell_type"], help='Column names in assigned celltypes to use for cell type')
     parser.add_argument('--outlier_cols', type=str, nargs="+", default=[
@@ -351,10 +355,18 @@ def main():
     query_subsets = {}
     # Parse nmads JSON dict
     nmads = json.loads(args.nmads)
+    missing = [k for k in ("umi", "genes", "counts", "mito") if nmads.get(k) is None]
+    if missing:
+        sys.exit(f"--nmads lacks {', '.join(missing)} (organism {args.organism}); no default is applied")
+
+    input_filtered = parse_input_filtered(args.input_filtered)
+    if input_filtered:
+        print(f"input_filtered=true for {study_name}: QC metrics computed, no MAD flags "
+              f"({', '.join(MAD_OUTLIER_COLUMNS)} all false); Scrublet predicted_doublet unchanged")
 
     for sample_name in query_proc.obs["sample_name"].unique():
       query_subset = query_proc[query_proc.obs["sample_name"] == sample_name]
-      query_subset = get_qc_metrics(query_subset, nmads=nmads)
+      query_subset = get_qc_metrics(query_subset, nmads=nmads, input_filtered=input_filtered)
       query_subsets[sample_name] = query_subset
 
     query_combined = ad.concat(query_subsets.values(), axis=0)
@@ -398,9 +410,11 @@ def main():
     # Write mask file (single boolean for any outlier)
     write_mask_file(query_combined, study_name, metrics=existing_outlier_cols)
 
-    write_mask_statistics(query_combined, study_name, cell_type_keys, metrics=existing_outlier_cols)
+    # outlier tables and marker heatmaps: subclassmerged replaces subclass on human
+    report_keys = outlier_report_keys(cell_type_keys)
+    write_mask_statistics(query_combined, study_name, report_keys, metrics=existing_outlier_cols)
 
-    for cell_type_key in cell_type_keys:
+    for cell_type_key in report_keys:
         make_celltype_matrices(query, markers_file, organism=organism, study_name=study_name, cell_type_key=cell_type_key)
 
 if __name__ == "__main__":

@@ -23,8 +23,13 @@
                 "format": "directory-path",
                 "exists": true,
                 "errorMessage": "Study path must be a valid directory path (leave empty if providing study_name)"
+            },
+            "input_filtered": {
+                "type": "string",
+                "enum": ["true", "false", "TRUE", "FALSE", "True", "False"],
+                "errorMessage": "input_filtered must be true (already filtered, e.g. an author object) or false (unfiltered, e.g. a GEO MEX); no default"
             }
         },
-        "required": ["sample"]
+        "required": ["sample", "input_filtered"]
     }
 }

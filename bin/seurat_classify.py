@@ -22,7 +22,7 @@ def parse_arguments():
     p.add_argument("--cutoff", type=float, default=0, help="Cutoff on the top Seurat prediction score, else the cell is unknown")
     p.add_argument("--mapping_file", required=True)
     p.add_argument("--ref_keys", nargs="+", default=["subclass_cell_type", "class_cell_type", "family_cell_type"])
-    p.add_argument("--subclassmerged", action="store_true", help="also write the subclassmerged level (subclass, with vascular subclasses merged into brain vascular cell and B cell, T cell, macrophage and myeloid cell into leukocyte)")
+    p.add_argument("--subclassmerged", action="store_true", help="also write the subclassmerged level (subclass, with B cell, T cell, macrophage and myeloid cell merged into leukocyte (CL:0000738) and the vascular subclasses into brain vascular cell (CL:4023072); microglia and deep layer types keep their own labels)")
     known = p.parse_args()
     return known
 

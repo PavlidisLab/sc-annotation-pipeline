@@ -6,13 +6,13 @@
     "subsample_ref": 500,
     "study_paths": null,
     "study_names": null,
+    "input_filtered": null,
     "ref_collections": [
         "Transcriptomic cytoarchitecture reveals principles of human neocortex organization",
         "SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas",
         "Molecular and cellular evolution of the primate dorsolateral prefrontal cortex"
     ],
     "organ": "brain",
-    "nmads": {"mito": 20, "umi": 5, "genes": 5, "counts": 5},
     "process_samples": false,
     "use_staging": true,
     "preferredCtaLevel": "subclassmerged",
