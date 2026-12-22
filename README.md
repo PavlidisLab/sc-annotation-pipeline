@@ -250,7 +250,7 @@ nextflow run main.nf -profile conda -work-dir /scratch/my_workdir ...
 | `--cutoff` | Min probability (rf, knn) or top Seurat prediction score (seurat) to assign a label | `0` |
 | `--seed` | Random seed | `42` |
 | `--process_samples` | Process samples individually | `false` |
-| `--preferredCtaLevel` | Preferred annotation level (`subclass`, `subclassmerged`, `class`, `family`); `params.hs.json` uses `subclassmerged` (human only: subclass with vascular subclasses merged into brain vascular cell and B cell, T cell, macrophage and myeloid cell into leukocyte), `params.mm.json` uses `family`. Unset, the pipeline picks the organism default; an explicit value always wins | `subclassmerged` (human), `family` (mouse) |
+| `--preferredCtaLevel` | Preferred annotation level (`subclass`, `subclassmerged`, `class`, `family`); `params.hs.json` uses `subclassmerged` (human only: subclass with B cell, T cell, macrophage and myeloid cell merged into leukocyte (CL:0000738) and the vascular subclasses into brain vascular cell (CL:4023072); microglia and deep layer types keep their own labels), `params.mm.json` uses `family`. Unset, the pipeline picks the organism default; an explicit value always wins | `subclassmerged` (human), `family` (mouse) |
 | `--seurat_normalization` | Seurat normalization (`SCT` or `LogNormalize`) | `SCT` |
 | `--seurat_dims` | PCA dimensions for anchors | `50` |
 | `--seurat_nfeatures` | Variable features | `2000` |

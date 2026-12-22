@@ -410,9 +410,11 @@ def main():
     # Write mask file (single boolean for any outlier)
     write_mask_file(query_combined, study_name, metrics=existing_outlier_cols)
 
-    write_mask_statistics(query_combined, study_name, cell_type_keys, metrics=existing_outlier_cols)
+    # outlier tables and marker heatmaps: subclassmerged replaces subclass on human
+    report_keys = outlier_report_keys(cell_type_keys)
+    write_mask_statistics(query_combined, study_name, report_keys, metrics=existing_outlier_cols)
 
-    for cell_type_key in cell_type_keys:
+    for cell_type_key in report_keys:
         make_celltype_matrices(query, markers_file, organism=organism, study_name=study_name, cell_type_key=cell_type_key)
 
 if __name__ == "__main__":

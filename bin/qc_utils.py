@@ -15,6 +15,17 @@ ENSEMBL_GENE_RE = r"^ENS[A-Z]*G\d{11}$"
 ENSEMBL_ID_COLUMNS = ("ensembl_id", "gene_id", "gene_ids", "feature_id")
 
 
+def outlier_report_keys(cell_type_keys):
+    """Levels that get outlier tables and marker heatmaps in the MultiQC report.
+
+    When subclassmerged is present (human), it replaces subclass; otherwise (mouse) all levels are kept.
+    """
+    keys = list(cell_type_keys)
+    if "subclassmerged_cell_type" in keys:
+        keys = [k for k in keys if k != "subclass_cell_type"]
+    return keys
+
+
 def read_query(query_path, gene_mapping, new_meta, sample_meta):
     query = sc.read_h5ad(query_path)
     # filter query for cells and genes

@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - No fallback: `SCANNOTATE` stops with an error naming the organism if it has no `nmads_by_organism` entry and `--nmads` does not set all four keys, and `process_QC.py` requires `--nmads` with all four keys (it had a 5/5/5/20 default)
 - `params.hs.json`, `params.mm.json` and the test profiles no longer set `nmads`, so they use the organism defaults
 - `nextflow_schema.json`: `nmads` keys accept non-integer values; new hidden `nmads_by_organism`
+- On human, the MultiQC outlier tables and marker heatmaps use subclassmerged instead of subclass, so they cover subclassmerged, class and family. Composition tables and UMAPs still cover all four levels. Mouse keeps subclass, class and family. `process_QC.py` picks the levels with `qc_utils.outlier_report_keys`. Test: `tests/test_outlier_report_keys.py`
+- The subclassmerged descriptions in the MultiQC report (`assets/multiqc_config.yaml`), `README.md`, `nextflow_schema.json` and the `--subclassmerged` help in `scvi_classify.py` and `seurat_classify.py` now say that B cell, T cell, macrophage and myeloid cell are merged into leukocyte (CL:0000738) and the vascular subclasses into brain vascular cell (CL:4023072), and that microglia and deep layer types keep their own labels. The report section titles read "subclass, immune and vascular merged" (was "subclass, vascular merged")
 
 ## v2.3.0 - 2026-12-15
 

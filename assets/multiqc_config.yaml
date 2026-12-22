@@ -27,8 +27,8 @@ custom_data:
     file_format: 'tsv'
     plot_type: 'barplot'
   sample_celltype_composition_subclassmerged:
-    section_name: 'Sample cell type composition (subclass, vascular merged)'
-    description: 'Composition per sample of predicted subclassmerged cell types'
+    section_name: 'Sample cell type composition (subclass, immune and vascular merged)'
+    description: 'Composition per sample of predicted subclassmerged cell types. Subclassmerged is the subclass label, except that B cell, T cell, macrophage and myeloid cell are merged into leukocyte (CL:0000738) and the vascular subclasses into brain vascular cell (CL:4023072). Microglia and deep layer types keep their own labels.'
     file_format: 'tsv'
     plot_type: 'barplot'
 
@@ -50,8 +50,8 @@ custom_data:
     file_format: 'tsv'
     plot_type: 'barplot'
   celltype_sample_composition_subclassmerged:
-    section_name: 'Cell type sample composition (subclass, vascular merged)'
-    description: 'Composition per subclassmerged cell type of samples'
+    section_name: 'Cell type sample composition (subclass, immune and vascular merged)'
+    description: 'Composition per subclassmerged cell type of samples. Subclassmerged is the subclass label, except that B cell, T cell, macrophage and myeloid cell are merged into leukocyte (CL:0000738) and the vascular subclasses into brain vascular cell (CL:4023072). Microglia and deep layer types keep their own labels.'
     file_format: 'tsv'
     plot_type: 'barplot'
 
@@ -74,8 +74,8 @@ custom_data:
     file_format: 'tsv'
     plot_type: 'barplot'
   cluster_celltype_composition_subclassmerged:
-    section_name: 'Leiden cluster composition (subclass, vascular merged)'
-    description: 'Leiden clustering composition for subclassmerged cell types'
+    section_name: 'Leiden cluster composition (subclass, immune and vascular merged)'
+    description: 'Leiden clustering composition for subclassmerged cell types. Subclassmerged is the subclass label, except that B cell, T cell, macrophage and myeloid cell are merged into leukocyte (CL:0000738) and the vascular subclasses into brain vascular cell (CL:4023072). Microglia and deep layer types keep their own labels.'
     file_format: 'tsv'
     plot_type: 'barplot'
 
@@ -91,8 +91,8 @@ custom_data:
     file_format: 'tsv'
     plot_type: 'heatmap'
   markers_heatmap_subclassmerged:
-    section_name: 'Cell type markers (subclass, vascular merged)'
-    description: 'Expression of select markers. Count are averaged across cell-type labels and z-score normalized across genes.'
+    section_name: 'Cell type markers (subclass, immune and vascular merged)'
+    description: 'Expression of select markers. Count are averaged across cell-type labels and z-score normalized across genes. Subclassmerged is the subclass label, except that B cell, T cell, macrophage and myeloid cell are merged into leukocyte (CL:0000738) and the vascular subclasses into brain vascular cell (CL:4023072). Microglia and deep layer types keep their own labels.'
     file_format: 'tsv'
     plot_type: 'heatmap'
 
@@ -120,8 +120,8 @@ custom_data:
     file_format: 'tsv'
     plot_type: 'table'
   mask_stats_by_subclassmerged:
-    section_name: 'Outlier Types by Cell Type (subclass, vascular merged)'
-    description: 'Count of each outlier type per subclassmerged cell type (not mutually exclusive)'
+    section_name: 'Outlier Types by Cell Type (subclass, immune and vascular merged)'
+    description: 'Count of each outlier type per subclassmerged cell type (not mutually exclusive). Subclassmerged is the subclass label, except that B cell, T cell, macrophage and myeloid cell are merged into leukocyte (CL:0000738) and the vascular subclasses into brain vascular cell (CL:4023072). Microglia and deep layer types keep their own labels.'
     file_format: 'tsv'
     plot_type: 'table'
 

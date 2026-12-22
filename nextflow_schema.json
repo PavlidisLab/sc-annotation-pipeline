@@ -137,7 +137,7 @@
                 },
                 "preferredCtaLevel": {
                     "type": "string",
-                    "description": "Preferred cell type annotation level for Gemma upload. Unset, it is subclassmerged for homo_sapiens and family for mus_musculus; an explicit value always wins. subclassmerged (subclass, with vascular subclasses merged into brain vascular cell and B cell, T cell, macrophage and myeloid cell into leukocyte) is written for human only.",
+                    "description": "Preferred cell type annotation level for Gemma upload. Unset, it is subclassmerged for homo_sapiens and family for mus_musculus; an explicit value always wins. subclassmerged (subclass, with B cell, T cell, macrophage and myeloid cell merged into leukocyte (CL:0000738) and the vascular subclasses into brain vascular cell (CL:4023072); microglia and deep layer types keep their own labels) is written for human only.",
                     "enum": ["subclass", "subclassmerged", "class", "family"],
                     "fa_icon": "fas fa-star"
                 },
