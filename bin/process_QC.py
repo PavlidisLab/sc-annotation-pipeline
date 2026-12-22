@@ -168,7 +168,7 @@ def write_clc_files(query_combined, study_name, metrics=None):
     CLC_df.to_csv(f"{study_name}_clc.tsv", sep="\t", index=False)
 
 
-def write_mask_file(query_combined, study_name, metrics=None):
+def write_mask_file(query_combined, study_name, metrics=None, input_filtered=False):
     """
     Write a mask file indicating whether each cell is an outlier in ANY category.
 
@@ -176,7 +176,8 @@ def write_mask_file(query_combined, study_name, metrics=None):
     sample_id    cell_id    category    value
 
     Where category is always "mask" and value is "true" if the cell is an outlier
-    in at least one category, "false" otherwise.
+    in at least one category, "false" otherwise. With input_filtered true, predicted_doublet
+    is left out of the mask (it stays in the CLC file for reporting).
     """
     if metrics is None:
         metrics = [
@@ -192,6 +193,8 @@ def write_mask_file(query_combined, study_name, metrics=None):
 
     # Create mask: True if outlier in ANY category (excluding non_outlier)
     outlier_metrics = [m for m in existing_metrics if m != "non_outlier"]
+    if input_filtered:
+        outlier_metrics = [m for m in outlier_metrics if m != "predicted_doublet"]
 
     mask_df = query_combined.obs[["sample_id", "cell_id"]].copy()
     mask_df["category"] = "mask"
@@ -362,7 +365,7 @@ def main():
     input_filtered = parse_input_filtered(args.input_filtered)
     if input_filtered:
         print(f"input_filtered=true for {study_name}: QC metrics computed, no MAD flags "
-              f"({', '.join(MAD_OUTLIER_COLUMNS)} all false); Scrublet predicted_doublet unchanged")
+              f"({', '.join(MAD_OUTLIER_COLUMNS)} all false); Scrublet predicted_doublet reported but not in the mask")
 
     for sample_name in query_proc.obs["sample_name"].unique():
       query_subset = query_proc[query_proc.obs["sample_name"] == sample_name]
@@ -408,7 +411,7 @@ def main():
     write_clc_files(query_combined, study_name, metrics=existing_outlier_cols)
 
     # Write mask file (single boolean for any outlier)
-    write_mask_file(query_combined, study_name, metrics=existing_outlier_cols)
+    write_mask_file(query_combined, study_name, metrics=existing_outlier_cols, input_filtered=input_filtered)
 
     # outlier tables and marker heatmaps: subclassmerged replaces subclass on human
     report_keys = outlier_report_keys(cell_type_keys)

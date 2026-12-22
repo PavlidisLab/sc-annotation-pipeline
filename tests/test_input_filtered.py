@@ -61,19 +61,20 @@ def test_true_metrics_but_no_mad_flags():
     for col in MAD_OUTLIER_COLUMNS:
         assert filt.obs[col].dtype == bool
         assert not filt.obs[col].any()
-    # Scrublet doublets are left as they were and still count as outliers
+    # Scrublet doublets are still reported but no longer count as outliers
     np.testing.assert_array_equal(filt.obs["predicted_doublet"].to_numpy(), unfilt.obs["predicted_doublet"].to_numpy())
-    np.testing.assert_array_equal(filt.obs["non_outlier"].to_numpy(), ~filt.obs["predicted_doublet"].to_numpy())
+    assert filt.obs["non_outlier"].all()
 
 
-def test_true_mask_marks_only_doublets(tmp_path, monkeypatch):
+def test_true_mask_is_empty_and_clc_keeps_doublets(tmp_path, monkeypatch):
     pytest.importorskip("upsetplot")
     from process_QC import write_clc_files, write_mask_file
     monkeypatch.chdir(tmp_path)
     q = get_qc_metrics(make_query(), nmads=NMADS, input_filtered=True)
     cols = ["non_outlier"] + MAD_OUTLIER_COLUMNS + ["predicted_doublet"]
-    mask = write_mask_file(q, "study", metrics=cols)
-    assert (mask["value"] == "true").sum() == 3
+    mask = write_mask_file(q, "study", metrics=cols, input_filtered=True)
+    assert (mask["value"] == "true").sum() == 0
+    assert (write_mask_file(get_qc_metrics(make_query(), nmads=NMADS, input_filtered=False), "study", metrics=cols)["value"] == "true").sum() >= 3
     write_clc_files(q, "study", metrics=MAD_OUTLIER_COLUMNS + ["predicted_doublet"])
     clc = pd.read_csv(tmp_path / "study_clc.tsv", sep="\t")
     assert set(clc.loc[clc["category"].isin(MAD_OUTLIER_COLUMNS), "value"]) == {False}

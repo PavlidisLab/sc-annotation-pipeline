@@ -5,6 +5,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## v2.4.1 - 2026-12-22
+
+### `Changed`
+
+- With `input_filtered` true, Scrublet doublet flags are also left out of the mask and out of `total_outlier`/`non_outlier`; the doublet score and call are still computed and written to the CLC file. With false, doublets are masked as before.
+
 ## v2.4.0 - 2026-12-22
 
 ### `Added`

@@ -27,7 +27,7 @@
                 "input_filtered": {
                     "type": "boolean",
                     "description": "With --study_names or --study_paths: whether every study's input is already filtered. Required there; no default.",
-                    "help_text": "true: the input is already filtered (e.g. an author h5ad/rds with labels); QC metrics are computed and reported but no cell gets a MAD flag (umi, genes, counts, mito outlier columns false). Scrublet doublet flags are unchanged. false: MAD flags as before (e.g. an unfiltered GEO MEX). With --input, set it per study in the samplesheet column input_filtered instead; setting both stops the run.",
+                    "help_text": "true: the input is already filtered (e.g. an author h5ad/rds with labels); QC metrics are computed and reported but no cell gets a MAD flag (umi, genes, counts, mito outlier columns false). Scrublet doublets are also left out of the mask (the call is still reported). false: MAD flags as before (e.g. an unfiltered GEO MEX). With --input, set it per study in the samplesheet column input_filtered instead; setting both stops the run.",
                     "fa_icon": "fas fa-filter"
                 },
                 "outdir": {
