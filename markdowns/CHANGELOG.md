@@ -5,8 +5,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### `Added`
+
+- Required per-study configuration `input_filtered` (true/false): a samplesheet column with `--input`, or `--input_filtered` with `--study_names`/`--study_paths`. With true (input already filtered, e.g. an author object with labels), QC metrics are computed and reported but no cell gets a MAD flag (`umi_outlier`, `genes_outlier`, `counts_outlier`, `mito_outlier` false; the mask holds only Scrublet doublets). With false, flags are as before. No default and no guessing from labels: `SCANNOTATE` stops if the samplesheet has no `input_filtered` column (existing samplesheets must add it), if a row has another value, if `--input_filtered` is unset without a samplesheet, or if it is set together with `--input`. `process_QC.py` requires `--input_filtered` and `qc_utils.get_qc_metrics` requires `input_filtered`. Scrublet doublet flagging is unchanged. Test: `tests/test_input_filtered.py`
+- `assets/samplesheet.csv`, `assets/test-human-samplesheet.csv` and the local test profiles set `input_filtered` to false; `params.hs.json` and `params.mm.json` list it as `null`
+
 ### `Changed`
 
+- QC outlier thresholds are now set per organism in `params.nmads_by_organism` (human: UMI 3, genes 3.5, counts 3, mito 10 MADs; mouse: 2.5, 2.5, 2, 6), replacing 5/5/5/20 for both. Each value flags 1% of author-labeled cells per metric, computed per sample and then per study (`sc-manuscript/documents/qc_audit/data_driven_thresholds/`). The human cutoffs were derived from nine studies, mito from four (`all_human/results/cutoffs_by_rate.tsv`); the mouse cutoffs were derived from seven studies and will be redone on 20. `--nmads` now holds per-metric overrides on top of the organism entry (default `null`). The mask logic and the Scrublet doublet call are unchanged
+- No fallback: `SCANNOTATE` stops with an error naming the organism if it has no `nmads_by_organism` entry and `--nmads` does not set all four keys, and `process_QC.py` requires `--nmads` with all four keys (it had a 5/5/5/20 default)
+- `params.hs.json`, `params.mm.json` and the test profiles no longer set `nmads`, so they use the organism defaults
+- `nextflow_schema.json`: `nmads` keys accept non-integer values; new hidden `nmads_by_organism`
 - On human, the MultiQC outlier tables and marker heatmaps use subclassmerged instead of subclass, so they cover subclassmerged, class and family. Composition tables and UMAPs still cover all four levels. Mouse keeps subclass, class and family. `process_QC.py` picks the levels with `qc_utils.outlier_report_keys`. Test: `tests/test_outlier_report_keys.py`
 - The subclassmerged descriptions in the MultiQC report (`assets/multiqc_config.yaml`), `README.md`, `nextflow_schema.json` and the `--subclassmerged` help in `scvi_classify.py` and `seurat_classify.py` now say that B cell, T cell, macrophage and myeloid cell are merged into leukocyte (CL:0000738) and the vascular subclasses into brain vascular cell (CL:4023072), and that microglia and deep layer types keep their own labels. The report section titles read "subclass, immune and vascular merged" (was "subclass, vascular merged")
 

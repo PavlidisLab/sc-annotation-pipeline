@@ -13,6 +13,7 @@ workflow INPUT_CHECK {
     study_names   // string: space-separated list or file path (optional)
     study_paths   // string: space-separated list or file path (optional)
     use_staging   // boolean: use Gemma staging environment
+    input_filtered // boolean: is the input already filtered (--study_names/--study_paths only; checked in SCANNOTATE)
 
     main:
 
@@ -37,8 +38,23 @@ workflow INPUT_CHECK {
                     error "Error: Row '${sample}' must have either 'study_name' or 'study_path'"
                 }
 
-                [sample, study_name, study_path]
+                // input_filtered: required per row, true or false (no default; header checked in SCANNOTATE)
+                def filtered_text = (row.input_filtered ?: '').trim().toLowerCase()
+                if (!(filtered_text in ['true', 'false'])) {
+                    error "Error: Row '${sample}' has input_filtered '${row.input_filtered ?: ''}'; set it to true " +
+                        "(already filtered, e.g. an author object) or false (unfiltered, e.g. a GEO MEX) in ${input}."
+                }
+
+                [sample, study_name, study_path, filtered_text == 'true']
             }
+            .multiMap { sample, study_name, study_path, filtered ->
+                rows: [sample, study_name, study_path]
+                // keyed like ch_studies: study_name for downloaded rows, sample for local rows
+                filtered: [study_path ? sample : study_name, filtered]
+            }
+            .set { ch_rows }
+
+        ch_rows.rows
             .branch { sample, study_name, study_path ->
                 download: study_name && !study_path
                     return study_name
@@ -46,6 +62,7 @@ workflow INPUT_CHECK {
                     return [sample, file(study_path)]
             }
             .set { ch_samplesheet }
+        ch_input_filtered = ch_rows.filtered
 
         // Download studies that need downloading
         DOWNLOAD_STUDIES(
@@ -128,6 +145,12 @@ workflow INPUT_CHECK {
         error "Error: You must provide one of: '--input' (samplesheet), '--study_names', or '--study_paths'."
     }
 
+    // --study_names / --study_paths: one study-level setting for every study (validated in SCANNOTATE)
+    if (!input) {
+        ch_input_filtered = ch_studies.map { name, path -> [name, input_filtered as boolean] }
+    }
+
     emit:
-    studies  = ch_studies   // channel: [ sample/study_name, study_path ]
+    studies        = ch_studies         // channel: [ sample/study_name, study_path ]
+    input_filtered = ch_input_filtered  // channel: [ sample/study_name, boolean ]
 }

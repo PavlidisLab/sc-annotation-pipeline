@@ -8,7 +8,7 @@ process PROCESS_QC {
         'docker.io/raschwaa/scanpyenv-minimal@sha256:9ae49fec8b61b41ce74d3f5f4ce9d528f7bcbc7677db9cf34496a465523c9b53' }"
 
     input:
-    tuple val(study_name), val(query_name), path(predicted_meta_files), path(study_path), path(sample_meta)
+    tuple val(study_name), val(query_name), path(predicted_meta_files), path(study_path), path(sample_meta), val(input_filtered)
     path gene_mapping
     path rename_file
     val nmads
@@ -36,7 +36,8 @@ process PROCESS_QC {
         --assigned_celltypes_paths ${predicted_files_str} \\
         --gene_mapping ${gene_mapping} \\
         --nmads '${nmads_json}' \\
-        --sample_meta ${sample_meta} \\
+        --sample_meta ${sample_meta} \
+        --input_filtered ${input_filtered ? 'true' : 'false'} \\
         --organism ${organism} \\
         --markers_file ${markers_file} \\
         --cell_type_keys ${cell_type_keys_str} \\

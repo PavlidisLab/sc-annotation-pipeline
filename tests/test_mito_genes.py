@@ -49,7 +49,7 @@ def test_mito_found_on_gemma_query(org):
     found = q.var.loc[mask.values, "ensembl_id"]
     assert found.isin(ref["ensembl_id"]).all()          # no nuclear genes
     assert len(found) >= 13                              # the 13 protein-coding chrM genes
-    q = get_qc_metrics(q, nmads=NMADS)
+    q = get_qc_metrics(q, nmads=NMADS, input_filtered=False)
     pct = q.obs["pct_counts_mito"]
     print(f"{org}: {os.path.basename(path)} rule={rule} n_mito_genes={len(found)} "
           f"old_rule_genes={int(old.sum())} median_pct_mito={np.median(pct):.2f}")

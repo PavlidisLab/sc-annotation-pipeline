@@ -6,18 +6,13 @@
     "seed": 42,
     "subsample_ref": 500,
     "study_names": null,
+    "input_filtered": null,
     "study_paths": null,
     "ref_collections": [
         "A taxonomy of transcriptomic cell types across the isocortex and hippocampal formation",
         "An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types"
     ],
     "organ": "brain",
-    "nmads": {
-        "mito": 20,
-        "umi": 5,
-        "genes": 5,
-        "counts": 5
-    },
     "author_annotations_path": "/space/grp/Pipelines/sc-annotation-pipeline/assets/author_cell_annotations",
     "original_celltype_columns": "/space/grp/Pipelines/sc-annotation-pipeline/assets/original_celltype_columns.tsv",
     "process_samples": false,

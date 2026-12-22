@@ -1,2 +1,2 @@
-sample,study_name,study_path
-DevBrain,,/space/grp/rschwartz/rschwartz/get_gemma_data.nf/all_homo_sapiens_samples/mex/DevBrain
+sample,study_name,study_path,input_filtered
+DevBrain,,/space/grp/rschwartz/rschwartz/get_gemma_data.nf/all_homo_sapiens_samples/mex/DevBrain,false
